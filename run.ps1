@@ -47,7 +47,7 @@ if (-not $SkipSetup) {
     $dbLine = $lines | Where-Object { $_ -match '^DATABASE_URL=' } | Select-Object -Last 1   # the app reads the last one
     if (-not $dbLine -or $dbLine -match 'ep-xxx' -or $dbLine -match 'user:pass') {
         Write-Host "`nbackend\.env still has the example DATABASE_URL." -ForegroundColor Yellow
-        Write-Host 'Run "neon init" in backend (see README), or paste your Neon pooled URL into DATABASE_URL and the direct one'
+        Write-Host 'Paste your Neon pooled URL into DATABASE_URL and the direct one'
         Write-Host 'into DATABASE_URL_DIRECT, then run this again.'
         exit 1
     }
