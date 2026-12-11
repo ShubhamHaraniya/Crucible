@@ -439,13 +439,49 @@ def draft_graph(llm, repairs: int = 3):
     return g.compile()
 
 
+class _Patient:
+    """Eval only: a free-tier key reaches its tokens-per-minute limit within a few bugs, and a call that gives up falls
+    back to the no-key path, which would score the fallback instead of the model. So wait as long as the provider asks
+    (or 20 s) and try again, up to 8 times. The app itself keeps its short wait (agent.Resilient)."""
+
+    def __init__(self, model):
+        self.model = model
+
+    async def _run(self, call):
+        from app.agent import busy
+        for i in range(8):
+            try:
+                return await call()
+            except Exception as exc:
+                if not busy(exc) or i == 7:
+                    raise
+                m = re.search(r'try again in ([\d.]+)\s*(ms|s)', str(exc))
+                wait = float(m.group(1)) / (1000 if m.group(2) == 'ms' else 1) if m else 20
+                await asyncio.sleep(min(wait + 1, 60))
+
+    async def ainvoke(self, messages, **kw):
+        return await self._run(lambda: self.model.ainvoke(messages, **kw))
+
+    def with_structured_output(self, schema, **kw):
+        outer = self
+
+        class _Structured:
+            async def ainvoke(self, messages, **k):
+                return await outer._run(lambda: outer.model.with_structured_output(schema, **kw).ainvoke(messages, **k))
+        return _Structured()
+
+    def __getattr__(self, name):
+        return getattr(self.model, name)
+
+
 def admin_model(var: str):
     from app.agent import make_model
     spec, key = os.getenv(f'{var}_MODEL'), os.getenv(f'{var}_API_KEY')
     if not spec or not key:
         return None
     provider, model = spec.split(':', 1)
-    return make_model(provider, model, key)
+    llm = make_model(provider, model, key)
+    return _Patient(llm) if var == 'EVAL' else llm
 
 
 async def draft(slugs, llm=None, repairs: int = 3) -> dict:

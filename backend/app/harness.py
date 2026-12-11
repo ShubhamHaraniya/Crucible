@@ -735,10 +735,18 @@ def load_predicates(pred_code):
             and k not in _prelude()}
 
 
-def validate(code, schema, pred_code, passing, ce_input, names=None):
+def validate(code, schema, pred_code, passing, ce_input, names=None, proposed=None):
     """v2's rule: a proposed invariant is valid when it HOLDS on every input the user's code passes
-    and FAILS on the counterexample. Executed results decide; nothing here trusts model text."""
-    preds = load_predicates(pred_code)
+    and FAILS on the counterexample. Executed results decide; nothing here trusts model text.
+    The model's rule (`proposed`) loads apart from the curated ones, so a rule that does not even load (a syntax error,
+    an undefined name at module level) is rejected with its error and the curated rules are still checked."""
+    preds, broken = {}, {}
+    for src, label in ((pred_code, 'invariants'), (proposed, 'proposed')):
+        if src:
+            try:
+                preds.update(load_predicates(src))
+            except Exception as exc:
+                broken[label] = f'{type(exc).__name__}: {exc}'
     if names:
         preds = {k: v for k, v in preds.items() if k in names}
     runs = [trace(code, schema, inp) for inp in passing[:5]]
@@ -757,6 +765,8 @@ def validate(code, schema, pred_code, passing, ce_input, names=None):
             res['holds_on_passes'] = res['fails_on_ce'] = False
         res['valid'] = res['holds_on_passes'] and res['fails_on_ce']
         out[name] = res
+    for label, err in broken.items():
+        out[label] = {'doc': '', 'holds_on_passes': False, 'fails_on_ce': False, 'error': err, 'valid': False}
     return {'results': out, 'ce_trace': ce_run}
 
 
@@ -788,7 +798,8 @@ def run_json(request_json):
     elif kind == 'visualize':
         res = visualize(req['code'], req['schema'], req['input'])
     elif kind == 'validate':
-        res = validate(req['code'], req['schema'], req['predicates'], req['passing'], req['ce_input'], req.get('names'))
+        res = validate(req['code'], req['schema'], req['predicates'], req['passing'], req['ce_input'], req.get('names'),
+                       req.get('proposed'))
         if req.get('probes'):  # fingerprint outputs ride along, in case no invariant holds
             res['outcomes'] = probe(req['code'], req['schema'], req['probes'])
     elif kind == 'probe':

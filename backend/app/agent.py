@@ -567,15 +567,14 @@ async def validate(state: RunState):
     step('validate', 'running', round=state['rounds'] + 1)
     p = state.get('proposal') or {}
     code = pack.get('invariants', '')
-    if p.get('choice') == 'new' and p.get('predicate'):
-        code += '\n\n' + p['predicate']
+    proposed = p['predicate'] if p.get('choice') == 'new' and p.get('predicate') else None
     results = state['tests'].get('results') or []
     tests = pack['tests']
     passing = [tests[r['i']]['input'] for r in results if r.get('ok') and r['i'] < len(tests)]
     passing.sort(key=lambda inp: len(json.dumps(inp)))
     probes = None if state.get('probe_outcomes') is not None else (pack.get('fingerprints') or {}).get('probes')
     res = interrupt({'exec': {'kind': 'validate', 'code': state['code'], 'schema': pack['schema'], 'predicates': code,
-                              'passing': passing[:5], 'ce_input': state['ce']['input'], 'probes': probes},
+                              'proposed': proposed, 'passing': passing[:5], 'ce_input': state['ce']['input'], 'probes': probes},
                      'step': 'validate'})
     results = res['results']
     outcomes = res.get('outcomes', state.get('probe_outcomes'))

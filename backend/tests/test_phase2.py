@@ -153,6 +153,29 @@ async def test_graph_with_llm_proposes_validates_and_guard_forces_a_rewrite():
     assert state.values['invariant']['source'] == 'llm'
 
 
+async def test_a_proposed_rule_that_does_not_load_is_rejected_not_crashed():
+    """The model's predicate can fail before any function exists (an undefined name at module level). It is rejected
+    with its error instead of crashing the check, and the curated invariants loaded beside it still decide."""
+    u = await make_user('badrule')
+    broken = {'choice': 'new', 'rule': 'r', 'mistake_tag': 'window-left-moves-back', 'line': 7, 'slip': 's',
+              'predicate': 'limit = lo + 1\ndef proposed(steps, inp, result):\n    return True\n'}
+    schema = parse_pack(CONTENT / f'{SLUG}.md')['meta']['schema']
+    res = H.validate(BUGGY, schema, '', [], {'s': 'abba'}, proposed=broken['predicate'])
+    assert res['results']['proposed']['valid'] is False and 'NameError' in res['results']['proposed']['error']
+
+    reasoning = FakeListChatModel(responses=[json.dumps(broken)])
+    fast = FakeListChatModel(responses=[json.dumps({'text': 'On "abba", where is left when right reaches index 3?'})])
+    graph = await agent.get_graph()
+    run_id = str(uuid.uuid4())
+    cfg = {'configurable': {'thread_id': run_id}}
+    ev = await drive(graph, {'run_id': run_id, 'user_id': str(u.id), 'question_id': await qid(), 'slug': SLUG,
+                             'code': BUGGY}, cfg, agent.Ctx(reasoning=reasoning, fast=fast))
+    done = [e for e in of(ev, 'step') if e['id'] == 'validate' and e['status'] == 'done']
+    assert done and done[0]['valid'] and done[0]['mistake_tag'] == 'window-left-moves-back'
+    assert (await graph.aget_state(cfg)).values['invariant']['source'] != 'llm'  # the curated rule decided
+    assert of(ev, 'hint')
+
+
 async def test_llm_budget_caps_calls_then_falls_back_to_seed():
     u = await make_user('budget')
     bad = json.dumps({'text': 'Use 12345 and line 99.'})
