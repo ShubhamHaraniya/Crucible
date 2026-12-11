@@ -72,8 +72,6 @@ function GoogleMark({ size = 20 }) {
     </svg>
   )
 }
-const DEMO = { email: 'demo@crucible.dev', password: 'crucible-demo' }
-
 export default function SignIn() {
   const nav = useNavigate()
   const [params] = useSearchParams()
@@ -124,7 +122,7 @@ export default function SignIn() {
   const emailAuth = async (e, creds = form, create = stage === 'create') => {
     e?.preventDefault()
     setError('')
-    setBusy(creds === DEMO ? 'demo' : 'email')
+    setBusy('email')
     if (mode === 'demo') return setTimeout(() => nav(create ? '/onboarding' : '/today'), 600) // static preview
     try {
       await (create ? api.emailSignup : api.emailLogin)(creds.email.trim(), creds.password)
@@ -132,9 +130,7 @@ export default function SignIn() {
       nav(me?.onboarded ? '/today' : '/onboarding')
     } catch (err) {
       const msg = err instanceof ApiError ? err.detail?.message : null
-      setError(creds === DEMO && err.status === 401
-        ? 'The demo account is not set up yet: run "python build.py demo-user" in backend.'
-        : msg || (err.status === 0 ? 'The API is not reachable.' : 'Something went wrong. Try again.'))
+      setError(msg || (err.status === 0 ? 'The API is not reachable.' : 'Something went wrong. Try again.'))
       setBusy(null)
     }
   }
@@ -237,9 +233,6 @@ export default function SignIn() {
               </div>
             </>
           )}
-          <button type="button" className="au-demo" onClick={() => emailAuth(null, DEMO, false)} disabled={!!busy}>
-            {busy === 'demo' ? <Dots /> : <><Icon name="bolt" size={16} fill /><span><strong>Try the demo account</strong><small>A full account with real history. No sign-up.</small></span><Icon name="arrow" size={16} /></>}
-          </button>
 
           {import.meta.env.DEV && (
             <details className="au-dev">

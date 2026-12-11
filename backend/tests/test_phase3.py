@@ -389,7 +389,7 @@ async def test_checkpointer_retries_a_dropped_connection():
     assert await agent._retrying(Base)().aget_tuple({'x': 1}) == 'ok' and len(calls) == 2
 
 
-# ---------------------------------------------------------------- email sign-up and the demo account
+# ---------------------------------------------------------------- email sign-up
 async def test_email_signup_login_and_throttle():
     from httpx import ASGITransport, AsyncClient
     from app import auth
@@ -419,26 +419,6 @@ async def test_email_signup_login_and_throttle():
         await fresh.post('/api/auth/email/login', json={**body, 'password': 'wrong one'})
     assert (await fresh.post('/api/auth/email/login', json=body)).status_code == 429  # even the right password
     auth._failures.clear()
-
-
-async def test_demo_user_has_real_history():
-    from httpx import ASGITransport, AsyncClient
-    from app.main import app
-    await build.demo_user()
-    c = AsyncClient(transport=ASGITransport(app=app), base_url='http://test')
-    r = await c.post('/api/auth/email/login', json={'email': build.DEMO['email'], 'password': build.DEMO['password']})
-    assert r.status_code == 204
-    me = (await c.get('/api/me')).json()
-    assert me['username'] == build.DEMO['username'] and me['onboarded']
-    dash = (await c.get('/api/dashboard')).json()
-    assert dash['nc75']['solved'] == len(build.DEMO_SOLVED) and dash['streak'] >= 1
-    assert len((await c.get('/api/blind-spots')).json()) == len(build.DEMO_SLIPS)
-    hints = (await c.get('/api/hints')).json()
-    assert len(hints) == len(build.DEMO_SLIPS) and all(h['ce'] for h in hints)
-    await build.demo_user()  # re-running resets (a new account, so sign in again) instead of failing
-    assert (await c.get('/api/dashboard')).status_code == 401
-    await c.post('/api/auth/email/login', json={'email': build.DEMO['email'], 'password': build.DEMO['password']})
-    assert (await c.get('/api/dashboard')).json()['nc75']['solved'] == len(build.DEMO_SOLVED)
 
 
 # ---------------------------------------------------------------- build.py draft
@@ -702,12 +682,22 @@ async def test_prefs_and_plan_drive_today():
 
 async def test_email_check_and_profile_milestones():
     from httpx import ASGITransport, AsyncClient
+    from app.db import record_attempt
     from app.main import app
+    c, uid = await _fresh('milestone')
+    async with Session() as db:  # one solve, so the profile has its first milestone
+        q = await db.scalar(select(Question).where(Question.slug == 'two-sum'))
+        await record_attempt(db, user_id=uid, question=q, code='x', verdict='accepted', passed=1, total=1)
+        await db.commit()
+        await db.execute(delete(User).where(User.provider == 'email', User.provider_sub == 'here@p3check.test'))
+        await db.commit()
     anon = AsyncClient(transport=ASGITransport(app=app), base_url='http://test')
-    assert (await anon.post('/api/auth/email/check', json={'email': 'demo@crucible.dev'})).json() == {'exists': True}
+    await AsyncClient(transport=ASGITransport(app=app), base_url='http://test').post(
+        '/api/auth/email/signup', json={'email': 'here@p3check.test', 'password': 'long enough'})
+    assert (await anon.post('/api/auth/email/check', json={'email': 'here@p3check.test'})).json() == {'exists': True}
     assert (await anon.post('/api/auth/email/check', json={'email': 'nobody-here@p3.test'})).json() == {'exists': False}
     assert (await anon.post('/api/auth/email/check', json={'email': 'nope'})).status_code == 422
-    prof = (await anon.get('/api/u/demo_coder')).json()
+    prof = (await anon.get('/api/u/milestone_c')).json()
     assert prof['milestones'][0]['label'] == 'First problem solved' and isinstance(prof['habits_beaten'], list)
 
 

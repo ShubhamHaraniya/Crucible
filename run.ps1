@@ -57,8 +57,6 @@ if (-not $SkipSetup) {
     Run @($py, '-m', 'alembic', 'upgrade', 'head')
     Step 'Verifying and publishing question packs'
     Run @($py, 'build.py', 'publish')
-    Step 'Creating the demo account (demo@crucible.dev / crucible-demo)'
-    Run @($py, 'build.py', 'demo-user')
 
     # 4. UI dependencies (postinstall copies Pyodide into ui\public\pyodide)
     Step 'Installing UI dependencies'
@@ -109,5 +107,5 @@ Start-Process powershell -ArgumentList '-NoExit', '-ExecutionPolicy', 'Bypass', 
     "Set-Location '$ui'; npm.cmd run dev"
 Start-Sleep -Seconds 6
 Start-Process 'http://localhost:5173/signin'
-Write-Host "`nDone. Click 'Try the demo account' (demo@crucible.dev / crucible-demo), or create an account with email." -ForegroundColor Green
+Write-Host "`nDone. Sign in with email or Google." -ForegroundColor Green
 Write-Host 'Close the two server windows to stop.'

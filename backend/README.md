@@ -9,7 +9,6 @@ pip install -e ".[dev]"
 cp .env.example .env            # fill DATABASE_URL, DATABASE_URL_DIRECT, MASTER_KEY; read automatically
 alembic upgrade head            # 8 tables + citext, vector, pg_trgm
 python build.py publish         # 150-question catalog + every verified pack in content/
-python build.py demo-user       # optional: demo@crucible.dev / crucible-demo, with a little real history
 python build.py serve           # http://localhost:8000/api/docs (Linux/macOS: uvicorn app.main:app --reload works too)
 pytest                          # end-to-end tests against that database
 ```
@@ -67,4 +66,4 @@ The API does this at startup and then at most hourly after a run; `python build.
 3. **OAuth apps** (optional): Google Cloud console → Credentials → OAuth client (Web), redirect URI
    `https://<your-app>.vercel.app/api/auth/google/callback`; GitHub → Settings → Developer settings → OAuth Apps,
    callback `https://<your-app>.vercel.app/api/auth/github/callback`.
-4. Once: `python build.py publish` and (optional) `python build.py demo-user` against the production database.
+4. Once: `python build.py publish` against the production database.

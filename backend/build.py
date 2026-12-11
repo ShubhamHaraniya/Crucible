@@ -5,7 +5,6 @@
     python build.py verify [slug ...]  check packs; prints a report, writes nothing
     python build.py publish [slug ...] verify, then upsert packs into Neon
     python build.py draft slug [...]   admin-only LangGraph: LLM drafts a pack, verify, repair, save to content/drafts/
-    python build.py demo-user          create (or reset) the demo account: demo@crucible.dev / crucible-demo
     python build.py prune              delete expired runs and old run snapshots now, then VACUUM the checkpoint
                                        tables so the freed space goes back (the API also prunes by itself, hourly)
     python build.py eval [slug ...]    run the agent on every planted bug: leak rate, collapse accuracy, usefulness,
@@ -796,75 +795,6 @@ async def evaluate(slugs=None, ctx=None, judge=None, report: Path | None = None)
     return summary
 
 
-# ---------------------------------------------------------------- demo account
-DEMO = {'email': 'demo@crucible.dev', 'password': 'crucible-demo', 'username': 'demo_coder'}
-DEMO_SOLVED = ['contains-duplicate', 'valid-anagram', 'two-sum', 'valid-palindrome', 'best-time-to-buy-and-sell-stock',
-               'valid-parentheses', 'climbing-stairs', 'maximum-depth-of-binary-tree']
-DEMO_SLIPS = [('longest-substring-without-repeating-characters', 'bug1'), ('maximum-subarray', 'bug1'),
-              ('house-robber', 'bug2'),
-              ('reverse-linked-list', 'bug2')]  # same family as the first (state updated wrongly): a habit across patterns
-
-
-async def demo_user() -> None:
-    """A ready-made email account with a little history: solved problems, wrong attempts, hints and blind spots.
-    Re-running it resets the account. Every result comes from running the pack's own code, never made up."""
-    from datetime import timedelta
-    from sqlalchemy import delete, select
-    from app import rag
-    from app.auth import create_email_user
-    from app.db import Progress, Question, Session, User, record_attempt
-    async with Session() as db:
-        await db.execute(delete(User).where(User.provider == 'email', User.provider_sub == DEMO['email']))
-        await db.execute(delete(User).where(User.username == DEMO['username']))
-        await db.commit()
-        u = await create_email_user(db, DEMO['email'], DEMO['password'], username=DEMO['username'], name='Demo Coder',
-                                    email_verified_at=datetime.now(timezone.utc),
-                                    avatar={'bg': 3, 'skin': 1, 'hair': 4, 'hairColor': 1, 'eyes': 0, 'mouth': 1, 'acc': 2},
-                                    track='nc75')
-        qs = {q.slug: q for q in (await db.scalars(select(Question).where(Question.pack.is_not(None)))).all()}
-        missing = [s for s in DEMO_SOLVED + [s for s, _ in DEMO_SLIPS] if s not in qs]
-        if missing:
-            raise SystemExit(f'publish these first: {", ".join(missing)}')
-        made = []
-        for slug in DEMO_SOLVED:
-            q = qs[slug]
-            res = H.run_tests(q.pack['reference'], q.pack['schema'], q.pack['tests'])
-            made.append(await record_attempt(db, user_id=u.id, question=q, code=q.pack['reference'], verdict='accepted',
-                                             passed=res['passed'], total=res['total'], runtime_ms=None, ce=None,
-                                             trace=None, hint_level=0, hints=[]))
-        for slug, bug in DEMO_SLIPS:
-            q = qs[slug]
-            code = parse_pack(CONTENT / f'{slug}.md')['blocks'][bug]
-            tag = code.lstrip().splitlines()[0].lstrip('# ').strip()
-            code = '\n'.join(code.splitlines()[1:])  # the tag comment is not part of what a learner types
-            res = H.run_tests(code, q.pack['schema'], q.pack['tests'])
-            hunted = H.hunt(code, q.pack['reference'], q.pack['schema'], q.pack['generators'], budget=600, seed=1)
-            ce = H.shrink(code, q.pack['reference'], q.pack['schema'], q.pack['generators'], hunted['failure'])
-            ce = {k: ce[k] for k in ('input', 'expected', 'got', 'error') if k in ce}
-            seeds = dict(re.findall(r'^- L(\d): (.+)$', q.pack['hint_seeds'], re.M))
-            hints = [{'text': seeds[str(lv)], 'level': lv, 'source': 'template'} for lv in (1, 2) if str(lv) in seeds]
-            a = await record_attempt(db, user_id=u.id, question=q, code=code, verdict=res['verdict'],
-                                     passed=res['passed'], total=res['total'], runtime_ms=None, ce=ce,
-                                     trace=H.trace(code, q.pack['schema'], ce['input']), hint_level=len(hints), hints=hints)
-            made.append(a)
-            slip = dict(re.findall(r'^- ([\w-]+): (.+)$', q.pack['notes'].get('mistakes', ''), re.M)).get(tag, '')
-            await rag.write_memory(db, user_id=u.id, question=q, attempt_id=a.id, tag=tag, slip=slip,
-                                   facets={'pattern': q.pattern, 'invariant': slip, 'source': 'fingerprint'})
-        # spread the history over the last three weeks so the streak and activity grid have something to show
-        await db.flush()
-        now = datetime.now(timezone.utc)
-        for i, a in enumerate(reversed(made)):
-            a.created_at = now - timedelta(days=0 if i < 2 else i // 2, hours=i)
-        for p in (await db.scalars(select(Progress).where(Progress.user_id == u.id))).all():
-            times = [a.created_at for a in made if a.question_id == p.question_id]
-            p.last_attempt_at = max(times)
-            if p.solved_at:
-                p.solved_at = min(times)
-        await db.commit()
-    print(f"demo account ready: {DEMO['email']} / {DEMO['password']}  (@{DEMO['username']}, "
-          f"{len(DEMO_SOLVED)} solved, {len(DEMO_SLIPS)} mistakes with hints)")
-
-
 def serve(port: int = 8000) -> None:
     import uvicorn
     server = uvicorn.Server(uvicorn.Config('app.main:app', host='127.0.0.1', port=port))
@@ -884,7 +814,7 @@ async def prune() -> None:
 
 
 def main(argv):
-    if not argv or argv[0] not in ('catalog', 'verify', 'publish', 'draft', 'eval', 'demo-user', 'serve', 'prune'):
+    if not argv or argv[0] not in ('catalog', 'verify', 'publish', 'draft', 'eval', 'serve', 'prune'):
         print(__doc__)
         return 1
     cmd, slugs = argv[0], argv[1:]
@@ -892,8 +822,6 @@ def main(argv):
         asyncio.run(_catalog())
     elif cmd == 'serve':
         serve(int(slugs[0]) if slugs else 8000)
-    elif cmd == 'demo-user':
-        asyncio.run(demo_user())
     elif cmd == 'prune':
         asyncio.run(prune())
     elif cmd == 'draft':
