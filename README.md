@@ -18,7 +18,11 @@ hints at the rule you broke without handing you the answer.
 ![Pyodide](https://img.shields.io/badge/Pyodide-Python%20in%20the%20browser-ffd43b)
 ![Postgres + pgvector](https://img.shields.io/badge/Neon-Postgres%20%2B%20pgvector-00e599?logo=postgresql&logoColor=white)
 
-<img src="docs/landing.webp" alt="Crucible landing page" width="900" />
+### [Try it live → crucible-five-sepia.vercel.app](https://crucible-five-sepia.vercel.app)
+
+<sub>Free to use: sign up with email or Google. Add your own Gemini, Groq, Claude or OpenAI key for AI hints, or practise without one.<br/>The server sleeps when idle, so the first request after a while can take up to a minute.</sub>
+
+<a href="https://crucible-five-sepia.vercel.app"><img src="docs/landing.webp" alt="Crucible landing page" width="900" /></a>
 
 </div>
 
@@ -751,6 +755,7 @@ All routes are under `/api`. In development, interactive docs are at `/api/docs`
 
 ## Status and limits
 
+- **Live:** [crucible-five-sepia.vercel.app](https://crucible-five-sepia.vercel.app) (site on Vercel, API on Render, database on Neon).
 - **All 75 NeetCode 75 problems are complete**: statement, 18 to 31 tests, generators, a brute-force oracle, 3
   verified planted bugs, invariants, notes and hint seeds. The other 75 problems of NeetCode 150 are in the catalog
   and shown as *being written*; they open as soon as their packs pass `verify`.
