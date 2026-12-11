@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { Navigate, useNavigate } from 'react-router-dom'
-import { api, keysApi } from '../api'
+import { api, keysApi, saveChoice } from '../api'
 import { PROVIDERS, RESERVED, TAKEN } from '../data'
 import { AV, AVATAR_PRESETS, Avatar, Diff, Dots, Icon, Logo, LogoMark, useScreen, useUser } from '../ui'
 
@@ -186,9 +186,7 @@ export function KeyForm({ initialProvider = 'groq', compact = false, onSaved, ch
   }
   const persist = () => {
     if (live) {
-      localStorage.setItem('crucible.llm', JSON.stringify({ provider: apiProv, reasoning_model: reasoning, fast_model: fast || reasoning, mode }))
-      if (mode === 'session') sessionStorage.setItem('crucible.key', key.trim())
-      else sessionStorage.removeItem('crucible.key')
+      saveChoice({ provider: apiProv, reasoning_model: reasoning, fast_model: fast || reasoning, mode }, mode === 'session' ? key.trim() : null)
     }
     onSaved?.({ provider, keyLast4: key.trim().slice(-4), keyMode: mode })
   }

@@ -2,7 +2,7 @@ import { Suspense, lazy, useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import { HERO_SLUG, NOTES, findProblem, lcUrl } from '../data'
-import { api, drive, runInBrowser, warmRunner } from '../api'
+import { api, drive, providerName, readChoice, runInBrowser, userKey, warmRunner } from '../api'
 import { ChatPanel, useLatestThread } from './Coach'
 const CodeEditor = lazy(() => import('../CodeEditor'))
 const Visualizer = lazy(() => import('../Visualizer'))
@@ -1032,13 +1032,13 @@ function ComplexityCard({ c, accepted }) {
 }
 
 function LiveWorkspace({ slug }) {
-  const draftKey = `crucible.code.${slug}`
+  const draftKey = userKey(`code.${slug}`)
   const { user, refresh } = useUser()
   const [q, setQ] = useState(null)
   const [missing, setMissing] = useState(false)
   const [ed, setEd] = useState({ text: '', caret: 0 })
   const { reading, screen, ai, setAi, zen, setZen, slot } = useShell()
-  const seenKey = `crucible.seen.${slug}`
+  const seenKey = userKey(`seen.${slug}`)
   const [left, setLeft] = useState(() => (localStorage.getItem(seenKey) ? 'desc' : 'understand'))
   const [leftOpen, setLeftOpen] = usePref('crucible.ws.left', true)
   const [testsOpen, setTestsOpen] = usePref('crucible.ws.tests', true)
@@ -1081,8 +1081,8 @@ function LiveWorkspace({ slug }) {
       .catch(() => {})
     warmRunner().then(() => setRunner('ready')).catch(() => setRunner('error'))
     try {
-      const recent = JSON.parse(localStorage.getItem('crucible.recent') || '[]').filter((x) => x !== slug)
-      localStorage.setItem('crucible.recent', JSON.stringify([slug, ...recent].slice(0, 8)))
+      const recent = JSON.parse(localStorage.getItem(userKey('recent')) || '[]').filter((x) => x !== slug)
+      localStorage.setItem(userKey('recent'), JSON.stringify([slug, ...recent].slice(0, 8)))
     } catch { /* storage unavailable */ }
   }, [slug, draftKey])
   useEffect(() => {
@@ -1556,7 +1556,7 @@ function LiveWorkspace({ slug }) {
         <span className={ready ? 'st-ok' : runner === 'error' ? 'st-bad' : ''}><i />{ready ? 'Python ready' : runner === 'error' ? 'Python failed to load' : 'Loading Python…'}</span>
         {lastMs != null && <span>Last run {lastMs} ms</span>}
         {busy === 'submit' && <span className="st-busy"><Dots /> Adversary hunting for a failing input…</span>}
-        <span>{user.provider ? `AI: your ${user.provider} key` : 'AI: no key (curated hints only)'}</span>
+        <span>{(() => { const c = readChoice(); return c ? `AI: your ${providerName(c.provider)} key` : 'AI: no key (curated hints only)' })()}</span>
         <span className="st-right">Saved in this browser · {keyLabel(keys.palette)} commands · <Link to="/settings?tab=keys">Shortcuts</Link></span>
       </footer>
     </div>

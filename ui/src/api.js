@@ -198,12 +198,30 @@ async function* stream(path, body, headers, signal) {
   }
 }
 
+/* Things kept in the browser that belong to one account (code drafts, the AI model choice, a session-only key,
+   recently opened problems) are stored under that account's id, so a second account on the same browser never
+   sees them. Theme, editor settings and panel sizes are per browser and stay shared. */
+let owner = null
+export function setStorageOwner(id) { owner = id || null }
+export const userKey = (name) => `crucible.u.${owner || 'guest'}.${name}`
+export function readChoice() {
+  try { return JSON.parse(localStorage.getItem(userKey('llm')) || 'null') } catch { return null }
+}
+export function saveChoice(choice, sessionKey) {
+  try {
+    if (choice) localStorage.setItem(userKey('llm'), JSON.stringify(choice)); else localStorage.removeItem(userKey('llm'))
+    if (sessionKey) sessionStorage.setItem(userKey('key'), sessionKey); else sessionStorage.removeItem(userKey('key'))
+  } catch { /* storage unavailable */ }
+}
+const PROVIDER_NAMES = { google_genai: 'Gemini', groq: 'Groq', anthropic: 'Claude', openai: 'OpenAI' }
+export const providerName = (id) => PROVIDER_NAMES[id] || id
+
 /* Which model to use: saved in Settings. Session-mode keys live in sessionStorage only. */
 export function llmChoice() {
-  let c = null
-  try { c = JSON.parse(localStorage.getItem('crucible.llm') || 'null') } catch { /* ignore */ }
+  const c = readChoice()
   if (!c) return { body: {}, headers: {} }
-  const key = c.mode === 'session' ? sessionStorage.getItem('crucible.key') : null
+  let key = null
+  try { key = c.mode === 'session' ? sessionStorage.getItem(userKey('key')) : null } catch { /* storage unavailable */ }
   if (c.mode === 'session' && !key) return { body: {}, headers: {} }
   return {
     body: { provider: c.provider, reasoning_model: c.reasoning_model, fast_model: c.fast_model },

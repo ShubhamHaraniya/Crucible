@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { api, keysApi, llmChoice } from '../api'
+import { api, keysApi, llmChoice, readChoice, saveChoice } from '../api'
 import { useNavigate, useSearchParams } from 'react-router-dom'
 import { PROVIDERS } from '../data'
 import { Avatar, EDITOR_KEYS, Icon, ReadingNote, SHORTCUTS, applyEditorPrefs, comboOf, editorPrefs, keyLabel, saveShortcuts, useShell, useShortcuts, useTheme, useUser } from '../ui'
@@ -53,8 +53,7 @@ function SettingsDesk() {
   const flash = (m = 'Saved') => { setFlashMsg(m); setTimeout(() => setFlashMsg(''), 1800) }
 
   const loadKeyInfo = async () => {
-    let choice = null
-    try { choice = JSON.parse(localStorage.getItem('crucible.llm') || 'null') } catch { /* ignore */ }
+    const choice = readChoice()
     const saved = await keysApi.list().catch(() => [])
     const row = choice && saved.find((k) => k.provider === choice.provider)
     const usable = choice && (choice.mode === 'saved' ? !!row : Object.keys(llmChoice().headers).length > 0)
@@ -64,8 +63,7 @@ function SettingsDesk() {
   const removeKey = async () => {
     const c = keyInfo?.choice
     if (c?.mode === 'saved') await keysApi.remove(c.provider).catch(() => {})
-    localStorage.removeItem('crucible.llm')
-    sessionStorage.removeItem('crucible.key')
+    saveChoice(null)
     await loadKeyInfo()
     flash('Key removed')
   }

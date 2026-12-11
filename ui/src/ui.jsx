@@ -5,7 +5,7 @@
    ================================================================ */
 import { Component, createContext, lazy, Suspense, useCallback, useContext, useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { Link, NavLink, Navigate, Outlet, useLocation, useMatch, useNavigate } from 'react-router-dom'
-import { ApiError, api, warmRunner } from './api'
+import { ApiError, api, keysApi, readChoice, saveChoice, setStorageOwner, userKey, warmRunner } from './api'
 import { DEFAULT_USER } from './data'
 
 /* ---------- icons ---------- */
@@ -187,10 +187,24 @@ export function UserProvider({ children }) {
   const refresh = useCallback(async () => {
     try {
       const me = await api.me()
+      setStorageOwner(me.id)
+      try { // copies from before drafts and AI settings were kept per account: their owner is unknown, so drop them
+        sessionStorage.removeItem('crucible.key'); localStorage.removeItem('crucible.llm')
+      } catch { /* storage unavailable */ }
+      if (!readChoice()) { // a key saved on the server: use it again on any browser this account signs in on
+        keysApi.list().then((rows) => {
+          const k = rows?.[0]
+          if (k && !readChoice()) saveChoice({ provider: k.provider, reasoning_model: k.reasoning_model, fast_model: k.fast_model, mode: 'saved' })
+        }).catch(() => {})
+      }
       setOffline(false)
-      setUser((u) => ({ ...u, username: me.username || '', avatar: Object.keys(me.avatar).length ? me.avatar : u.avatar,
+      setUser((prev) => {
+        // a different account than the one shown: forget the previous account's numbers before the new ones load
+        const u = prev.id && prev.id !== me.id ? { ...prev, streak: 0, bestStreak: 0, lists: undefined, spots: 0, due: 0, next: null } : prev
+        return { ...u, id: me.id, username: me.username || '', avatar: Object.keys(me.avatar).length ? me.avatar : u.avatar,
         track: me.track, joined: joinedLabel(me.joined), onboarded: me.onboarded, email: me.email, prefs: me.prefs || {},
-        authProvider: me.auth_provider, emailVerified: me.email_verified !== false }))
+        authProvider: me.auth_provider, emailVerified: me.email_verified !== false }
+      })
       setMode('live')
       if (me.onboarded) {
         // sidebar numbers load behind the page, so the app shows as soon as /me answers
@@ -240,6 +254,7 @@ export function UserProvider({ children }) {
   }
   const signOut = async () => {
     await api.logout().catch(() => {})
+    setStorageOwner(null)
     setMode('guest')
   }
   return <UserCtx.Provider value={{ user, update, save, mode, offline, refresh, signOut }}>{children}</UserCtx.Provider>
@@ -471,7 +486,7 @@ function Palette({ onClose, actions }) {
     input.current?.focus()
     if (!problemCache && mode === 'live') api.questions(user.track || 'nc150').then((rows) => { problemCache = rows; setProblems(rows) }).catch(() => {})
   }, []) // eslint-disable-line react-hooks/exhaustive-deps
-  const recent = (() => { try { return JSON.parse(localStorage.getItem('crucible.recent') || '[]') } catch { return [] } })()
+  const recent = (() => { try { return JSON.parse(localStorage.getItem(userKey('recent')) || '[]') } catch { return [] } })()
   const pages = [...NAV.map(([to, label, icon]) => ({ label, icon, to })),
     { label: 'Habits', icon: 'target', to: '/review?tab=habits' }, { label: 'Coach', icon: 'spark', to: '/coach' },
     { label: 'Settings', icon: 'settings', to: '/settings' }, { label: 'Public profile', icon: 'user', to: `/u/${user.username}` }]
