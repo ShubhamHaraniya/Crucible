@@ -1,8 +1,11 @@
 FROM python:3.12-slim
 WORKDIR /app
 ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1
+# Dependencies first (only pyproject.toml is copied, so this layer is reused until the dependencies change).
+# The app itself is not pip-installed: it runs from /app.
 COPY pyproject.toml .
-RUN pip install --no-cache-dir .
+RUN python -c "import tomllib; print('\n'.join(tomllib.load(open('pyproject.toml', 'rb'))['project']['dependencies']))" > /tmp/requirements.txt \
+ && pip install --no-cache-dir -r /tmp/requirements.txt
 # Bake the embedding + rerank models into the image so the first hint isn't slow.
 RUN python -c "from fastembed import TextEmbedding; from fastembed.rerank.cross_encoder import TextCrossEncoder; TextEmbedding('BAAI/bge-small-en-v1.5'); TextCrossEncoder('Xenova/ms-marco-MiniLM-L-6-v2')"
 COPY . .
