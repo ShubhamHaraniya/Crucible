@@ -2,7 +2,6 @@
 .env
 .env.*
 !.env.example
-.neon
 .venv/
 node_modules/
 __pycache__/
@@ -13,6 +12,3 @@ tests/
 content/drafts/
 eval-report.json
 eval-rag-report.json
-neon.ts
-package.json
-package-lock.json

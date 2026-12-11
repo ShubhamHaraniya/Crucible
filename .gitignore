@@ -1,8 +1,26 @@
-# Crucible. backend/ and ui/ have their own .gitignore files as well.
-# Secrets and local environments never go into git.
+# Crucible: one ignore file for the whole repo.
+
+# Secrets and local environments never go into git
 .env
 .env.*
 !.env.example
-# Working screenshots from design sessions
-Claude outputs/
+.venv/
+
+# Python caches
+__pycache__/
+*.pyc
+.pytest_cache/
 *.egg-info/
+
+# Made by build.py: eval reports, and drafts waiting for a person to review them
+backend/eval-report.json
+backend/eval-rag-report.json
+backend/content/drafts/
+
+# UI: dependencies, the build, and the Pyodide copy that npm install makes
+node_modules/
+ui/dist/
+ui/public/pyodide/
+
+# Your own working files
+Claude outputs/

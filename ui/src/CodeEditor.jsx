@@ -7,7 +7,7 @@ import {
 import { defaultKeymap, history, historyKeymap, indentLess, indentMore, toggleComment } from '@codemirror/commands'
 import { HighlightStyle, bracketMatching, foldGutter, foldKeymap, indentOnInput, indentUnit, syntaxHighlighting } from '@codemirror/language'
 import { python, pythonLanguage } from '@codemirror/lang-python'
-import { acceptCompletion, autocompletion, closeBrackets, closeBracketsKeymap, snippetCompletion } from '@codemirror/autocomplete'
+import { acceptCompletion, autocompletion, closeBrackets, closeBracketsKeymap } from '@codemirror/autocomplete'
 import { highlightSelectionMatches, searchKeymap } from '@codemirror/search'
 import { indentationMarkers } from '@replit/codemirror-indentation-markers'
 import { tags as t } from '@lezer/highlight'
@@ -37,22 +37,6 @@ const METHODS = [
   ['split', 'str'], ['join', 'str'], ['strip', 'str'], ['lower', 'str'], ['upper', 'str'], ['isalnum', 'str'], ['isalpha', 'str'],
   ['isdigit', 'str'], ['isspace', 'str'], ['startswith', 'str'], ['endswith', 'str'], ['replace', 'str'], ['find', 'str'], ['ljust', 'str'], ['zfill', 'str'],
   ['val', 'node'], ['next', 'ListNode'], ['left', 'TreeNode'], ['right', 'TreeNode'], ['neighbors', 'Node'],
-]
-const NAMES = [
-  ...Object.keys(MODULES).map((m) => ({ label: m, type: 'namespace', detail: 'module' })),
-  ...['Counter', 'defaultdict', 'deque', 'List', 'Optional', 'Dict', 'Set', 'Tuple', 'ListNode', 'TreeNode'].map((l) => ({ label: l, type: 'class', boost: -1 })),
-  ...['float("inf")', 'float("-inf")'].map((l) => ({ label: l, type: 'constant', detail: 'infinity' })),
-]
-const SNIPPETS = [
-  snippetCompletion('for i in range(len(${nums})):\n\t${}', { label: 'for i in range(len(…))', detail: 'loop over indexes', type: 'keyword' }),
-  snippetCompletion('for i, ${x} in enumerate(${nums}):\n\t${}', { label: 'for i, x in enumerate(…)', detail: 'index and value', type: 'keyword' }),
-  snippetCompletion('while ${l} < ${r}:\n\t${}', { label: 'while l < r', detail: 'two pointers', type: 'keyword' }),
-  snippetCompletion('l, r = 0, len(${nums}) - 1', { label: 'l, r = 0, len(…) - 1', detail: 'two pointers', type: 'variable' }),
-  snippetCompletion('mid = (${l} + ${r}) // 2', { label: 'mid = (l + r) // 2', detail: 'binary search', type: 'variable' }),
-  snippetCompletion('seen = {}', { label: 'seen = {}', detail: 'hash map', type: 'variable' }),
-  snippetCompletion('def dfs(${node}):\n\tif not ${node}:\n\t\treturn ${}\n\t', { label: 'def dfs(node)', detail: 'recursive DFS', type: 'function' }),
-  snippetCompletion('q = deque([${start}])\nwhile q:\n\t${node} = q.popleft()\n\t${}', { label: 'BFS with deque', detail: 'queue loop', type: 'function' }),
-  snippetCompletion('@cache\ndef dp(${i}):\n\t${}', { label: '@cache def dp(i)', detail: 'memoised recursion', type: 'function' }),
 ]
 function extraCompletions(ctx) {
   const dot = ctx.matchBefore(/([A-Za-z_][\w]*)\.(\w*)$/)

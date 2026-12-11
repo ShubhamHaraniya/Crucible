@@ -21,7 +21,6 @@ Pack = content/{slug}.md: YAML front matter, `## section` notes, and fenced bloc
 `python invariants` (optional until Phase 2).
 """
 import asyncio
-from datetime import datetime, timezone
 import hashlib
 import json
 import os
@@ -419,7 +418,7 @@ def draft_graph(llm, repairs: int = 3):
 
     async def repair(st):
         msg = await llm.ainvoke([SystemMessage(DRAFT_RULES), HumanMessage(
-            f"The verifier rejected your pack:\n- " + '\n- '.join(st['problems'][:12]) +
+            "The verifier rejected your pack:\n- " + '\n- '.join(st['problems'][:12]) +
             f"\n\nFix every problem and reply with the whole corrected file.\n\n{st['text']}")])
         return {'text': clean(msg.content), 'tries': st['tries'] + 1}
 

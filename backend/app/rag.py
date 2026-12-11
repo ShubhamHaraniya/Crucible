@@ -13,7 +13,7 @@ import os
 import re
 from datetime import datetime, timezone
 
-from sqlalchemy import delete, select, text
+from sqlalchemy import delete, text
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from .db import FailureSignature, NoteChunk, Question

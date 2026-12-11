@@ -3,7 +3,7 @@
    the signed-in shell (Studio Path: top bar, command palette, AI drawer,
    phone reading mode) and small building blocks.
    ================================================================ */
-import { Component, createContext, lazy, Suspense, useCallback, useContext, useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from 'react'
+import { Component, createContext, lazy, Suspense, useCallback, useContext, useEffect, useId, useMemo, useRef, useState } from 'react'
 import { Link, NavLink, Navigate, Outlet, useLocation, useMatch, useNavigate } from 'react-router-dom'
 import { ApiError, api, keysApi, readChoice, saveChoice, setStorageOwner, userKey, warmRunner } from './api'
 import { DEFAULT_USER } from './data'
@@ -322,72 +322,6 @@ export function Background({ variant = 'soft' }) {
   )
 }
 
-/* ---------- charts (ported from the ClayCart kit) ---------- */
-function useWidth() {
-  const ref = useRef(null)
-  const [w, setW] = useState(600)
-  useLayoutEffect(() => {
-    const el = ref.current
-    if (!el) return
-    const ro = new ResizeObserver(([e]) => setW(Math.max(120, e.contentRect.width)))
-    ro.observe(el)
-    return () => ro.disconnect()
-  }, [])
-  return [ref, w]
-}
-export function BarChart({ labels, data, highlight = data.length - 1, height = 200, format = (v) => v, color = 'var(--brand)' }) {
-  const [ref, w] = useWidth()
-  const [hover, setHover] = useState(null)
-  const max = Math.max(...data) * 1.15 || 1
-  const pad = { t: 10, b: 28 }
-  const ih = height - pad.t - pad.b
-  const slot = w / data.length
-  const bw = Math.min(40, slot * 0.56)
-  const active = hover ?? highlight
-  return (
-    <div ref={ref} className="chart" onMouseLeave={() => setHover(null)}>
-      <svg width={w} height={height} role="img" aria-label="Bar chart">
-        <defs>
-          <pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
-            <rect width="7" height="7" fill="var(--hatch-bg)" />
-            <line x1="0" y1="0" x2="0" y2="7" stroke="var(--hatch-line)" strokeWidth="3" />
-          </pattern>
-        </defs>
-        {data.map((v, i) => {
-          const cx = slot * i + slot / 2
-          const h = Math.max(4, (v / max) * ih)
-          const on = i === active
-          return (
-            <g key={labels[i]} onMouseEnter={() => setHover(i)} className="chart-bar">
-              <rect x={slot * i} y={0} width={slot} height={height} fill="transparent" />
-              <rect x={cx - bw / 2} y={pad.t + ih - h} width={bw} height={h} rx={Math.min(10, bw / 2)} fill={on ? color : 'var(--lav)'} className="chart-rect" />
-              <text x={cx} y={height - 6} textAnchor="middle" className={`chart-axis ${on ? 'is-on' : ''}`}>{labels[i]}</text>
-            </g>
-          )
-        })}
-      </svg>
-      {active !== null && (
-        <div className="chart-tip" style={{ left: Math.min(Math.max(slot * active + slot / 2, 60), w - 60), top: Math.max(0, pad.t + ih - (data[active] / max) * ih - 52) }}>
-          <strong>{labels[active]}</strong><b>{format(data[active])}</b>
-        </div>
-      )}
-    </div>
-  )
-}
-
-export function PageHead({ eyebrow, title, sub, children }) {
-  return (
-    <header className="page-head">
-      <div>
-        {eyebrow && <span className="eyebrow">{eyebrow}</span>}
-        <h1>{title}</h1>
-        {sub && <p>{sub}</p>}
-      </div>
-      {children && <div className="page-head-actions">{children}</div>}
-    </header>
-  )
-}
-
 /* ---------- screen sizes (Studio Path) ----------
    monitor ≥1600 · laptop 1280–1599 · compact 1024–1279 · phone <1024 = reading mode (no editor, no runs). */
 const SIZES = [['monitor', '(min-width: 1600px)'], ['laptop', '(min-width: 1280px)'], ['compact', '(min-width: 1024px)']]
@@ -454,7 +388,6 @@ export function usePaletteActions(actions, deps) {
     return () => setActions([])
   }, deps) // eslint-disable-line react-hooks/exhaustive-deps
 }
-const mod = (e) => e.ctrlKey || e.metaKey
 export const KEY = typeof navigator !== 'undefined' && /Mac/.test(navigator.platform) ? '⌘' : 'Ctrl'
 
 const CoachDrawer = lazy(() => import('./pages/Coach').then((m) => ({ default: m.CoachDrawer })))
@@ -1091,9 +1024,6 @@ export function InkCircle({ children }) {
       <svg viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M14 8C34 0 86 2 95 15C102 28 72 38 42 37C14 36 2 27 5 17C7 11 16 7 28 6" /></svg>
     </span>
   )
-}
-export function InkLine() {
-  return <span className="ink-line" aria-hidden="true"><svg viewBox="0 0 100 10" preserveAspectRatio="none"><path pathLength="1" d="M2 6C20 2 40 8 60 4S90 3 98 6" /></svg></span>
 }
 const TINTS = {
   'Arrays & Hashing': ['#ffe9d6', '#8a3b00'], 'Two Pointers': ['#e1f2ff', '#0b5c8c'], 'Sliding Window': ['#e6f6e2', '#276221'],

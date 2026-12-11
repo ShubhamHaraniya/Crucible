@@ -1,4 +1,4 @@
-"""Sign-in (Google, GitHub, email + password; dev login locally), JWT session cookie, username rules, key encryption."""
+"""Sign-in (Google, email + password; dev login locally), JWT session cookie, username rules, key encryption."""
 import asyncio
 import base64
 import hashlib
@@ -96,13 +96,7 @@ oauth.register(
     server_metadata_url='https://accounts.google.com/.well-known/openid-configuration',
     client_kwargs={'scope': 'openid email profile'},
 )
-oauth.register(
-    'github', client_id=settings.github_id, client_secret=settings.github_secret,
-    authorize_url='https://github.com/login/oauth/authorize',
-    access_token_url='https://github.com/login/oauth/access_token',
-    api_base_url='https://api.github.com/', client_kwargs={'scope': 'read:user user:email'},
-)
-PROVIDERS = {'google', 'github'}
+PROVIDERS = {'google'}
 
 router = APIRouter(prefix='/auth', tags=['auth'])
 
@@ -132,8 +126,8 @@ def _configured(provider: str) -> bool:
 
 @router.get('/providers')
 async def providers():
-    """Which sign-in buttons to show: a Google/GitHub button without its OAuth app only leads to an error page."""
-    return {'google': _configured('google'), 'github': _configured('github'), 'dev': settings.is_dev, 'mail': mail_ready()}
+    """Which sign-in buttons to show: a Google button without its OAuth app only leads to an error page."""
+    return {'google': _configured('google'), 'dev': settings.is_dev, 'mail': mail_ready()}
 
 
 @router.get('/{provider}/login')
@@ -156,15 +150,8 @@ async def callback(provider: str, request: Request, db: AsyncSession = Depends(g
         token = await client.authorize_access_token(request)
     except OAuthError:
         return RedirectResponse(f'{settings.frontend_url}/signin?error=oauth', status_code=302)
-    if provider == 'google':
-        info = token.get('userinfo') or await client.userinfo(token=token)
-        sub, email, name = info['sub'], info.get('email'), info.get('name')
-    else:
-        me = (await client.get('user', token=token)).json()
-        sub, name, email = str(me['id']), me.get('name') or me.get('login'), me.get('email')
-        if not email:
-            emails = (await client.get('user/emails', token=token)).json()
-            email = next((e['email'] for e in emails if e.get('primary') and e.get('verified')), None)
+    info = token.get('userinfo') or await client.userinfo(token=token)
+    sub, email, name = info['sub'], info.get('email'), info.get('name')
     user = await upsert_user(db, provider, sub, email, name)
     return landing(user)
 

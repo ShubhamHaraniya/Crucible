@@ -23,59 +23,7 @@ const ROAD = {
   Intervals: [0.1, 5], Greedy: [0.31, 5], Graphs: [0.68, 5], '1-D DP': [0.9, 5],
   'Advanced Graphs': [0.47, 6], '2-D DP': [0.69, 6], 'Bit Manipulation': [0.9, 6], 'Math & Geometry': [0.79, 7],
 }
-const EDGES = [['Arrays & Hashing', 'Two Pointers'], ['Arrays & Hashing', 'Stack'], ['Two Pointers', 'Binary Search'],
-  ['Two Pointers', 'Sliding Window'], ['Two Pointers', 'Linked List'], ['Binary Search', 'Trees'], ['Linked List', 'Trees'],
-  ['Trees', 'Tries'], ['Trees', 'Heap / Priority Queue'], ['Trees', 'Backtracking'], ['Heap / Priority Queue', 'Intervals'],
-  ['Heap / Priority Queue', 'Greedy'], ['Heap / Priority Queue', 'Advanced Graphs'], ['Backtracking', 'Graphs'],
-  ['Backtracking', '1-D DP'], ['Graphs', 'Advanced Graphs'], ['Graphs', '2-D DP'], ['Graphs', 'Math & Geometry'],
-  ['1-D DP', '2-D DP'], ['1-D DP', 'Bit Manipulation'], ['Bit Manipulation', 'Math & Geometry']]
-const ROW = 66
-const SHORT = { 'Heap / Priority Queue': 'Heap / PQ', 'Advanced Graphs': 'Adv. Graphs', 'Bit Manipulation': 'Bit Manip.', 'Math & Geometry': 'Math & Geo' }
 const STATE = { not_started: 'Not started', in_progress: 'In progress', strong: 'Strong', habit: 'Habit to fix' }
-
-export function Roadmap({ nodes, onPick, picked }) {
-  const by = Object.fromEntries(nodes.map((n) => [n.pattern, n]))
-  const h = 8 * ROW
-  const pt = (p, end) => ({ x: ROAD[p][0] * 1000, y: ROAD[p][1] * ROW + (end ? 4 : 44) })
-  return (
-    <div className="road" style={{ height: h }}>
-      <svg className="road-lines" viewBox={`0 0 1000 ${h}`} preserveAspectRatio="none" aria-hidden="true">
-        {EDGES.map(([a, b]) => {
-          const s = pt(a, false)
-          const e = pt(b, true)
-          const done = by[a]?.state === 'strong'
-          return <path key={a + b} d={`M${s.x} ${s.y} C${s.x} ${(s.y + e.y) / 2} ${e.x} ${(s.y + e.y) / 2} ${e.x} ${e.y}`} className={done ? 'is-done' : ''} />
-        })}
-      </svg>
-      {Object.keys(ROAD).map((p) => {
-        const n = by[p]
-        return (
-          <button key={p} className={`road-node is-${n?.state || 'none'} ${picked === p ? 'is-picked' : ''}`} disabled={!n}
-            style={{ left: `${ROAD[p][0] * 100}%`, top: ROAD[p][1] * ROW + 4 }} onClick={() => onPick(p)}
-            title={n ? `${p}: ${n.solved} of ${n.total} solved · ${STATE[n.state]}` : p}>
-            <span className="road-name">{n?.state === 'habit' && <Icon name="target" size={11} />}{SHORT[p] || p}</span>
-            {n && <span className="road-bar"><i style={{ width: `${(n.solved / n.total) * 100}%` }} /></span>}
-            {n && <span className="road-count">{n.solved}/{n.total}</span>}
-          </button>
-        )
-      })}
-    </div>
-  )
-}
-
-export function RoadList({ nodes, onPick }) {
-  return (
-    <div className="road-list">
-      {Object.keys(ROAD).map((p) => nodes.find((n) => n.pattern === p)).filter(Boolean).map((n) => (
-        <button key={n.pattern} className={`road-row is-${n.state}`} onClick={() => onPick(n.pattern)}>
-          <span>{n.pattern}</span>
-          <span className="road-bar"><i style={{ width: `${(n.solved / n.total) * 100}%` }} /></span>
-          <small>{n.solved}/{n.total}</small>
-        </button>
-      ))}
-    </div>
-  )
-}
 
 /* A pattern's problems, in a floating side sheet over the (dimmed, still visible) page. Esc or a click outside closes it. */
 function PatternSheet({ pattern, track, onClose }) {
@@ -133,26 +81,6 @@ function PatternSheet({ pattern, track, onClose }) {
 }
 
 const greet = () => { const h = new Date().getHours(); return h < 5 ? 'Up late' : h < 12 ? 'Good morning' : h < 17 ? 'Good afternoon' : 'Good evening' }
-
-/* The NeetCode path as tiles, one per pattern, each in its own tint. */
-export function PathTiles({ nodes, onPick }) {
-  const by = Object.fromEntries(nodes.map((n) => [n.pattern, n]))
-  return (
-    <div className="t2-tiles">
-      {Object.keys(ROAD).filter((p) => by[p]).map((p, i) => {
-        const n = by[p]
-        return (
-          <button key={p} className={`t2-tile is-${n.state}`} style={{ ...tint(p), animationDelay: `${i * 25}ms` }} onClick={() => onPick(p)}
-            title={`${p}: ${n.solved} of ${n.total} solved · ${STATE[n.state]}`}>
-            <span className="t2-tile-top"><strong>{p}</strong>{n.state === 'strong' ? <Icon name="check" size={15} stroke={2.6} /> : n.state === 'habit' ? <Icon name="target" size={14} /> : null}</span>
-            <span className="t2-tile-bar"><i style={{ width: `${(n.solved / n.total) * 100}%` }} /></span>
-            <small>{n.solved} of {n.total}</small>
-          </button>
-        )
-      })}
-    </div>
-  )
-}
 
 const VERDICT_TONE = { accepted: 'ok', wrong_answer: 'bad', runtime_error: 'bad', time_limit: 'warn' }
 const ASK = ['What should I solve next, and why?', 'Which patterns am I weakest at?', 'What mistakes do I keep making?', 'Make me a plan for this week']

@@ -12,7 +12,6 @@ os.environ.setdefault('ENV', 'dev')
 os.environ.setdefault('EMBEDDINGS', 'fake')
 os.environ.setdefault('MASTER_KEY', base64.b64encode(b'k' * 32).decode())
 
-import pytest
 from httpx import ASGITransport, AsyncClient
 from langchain_core.language_models.fake_chat_models import FakeListChatModel
 from langgraph.types import Command

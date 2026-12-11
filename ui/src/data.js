@@ -112,16 +112,6 @@ export const ACTIVITY = Array.from({ length: 16 * 7 }, (_, i) => {
   return recent ? 1 + Math.floor(v * 4) : v < 0.35 ? 0 : Math.floor(v * 5)
 })
 
-/* ---------- hint history ---------- */
-export const HINT_SESSIONS = [
-  { id: 'h1', slug: HERO_SLUG, when: 'Today, 00:41', levels: 2, outcome: 'solved', ce: '"abba"', text: 'On "abba", follow left when you reach the last "a". Can the left edge of a sliding window ever move backward?', tag: 'window.monotone.left_nondecreasing' },
-  { id: 'h2', slug: 'minimum-window-substring', when: '3 weeks ago', levels: 3, outcome: 'solved', ce: 's="aab", t="ab"', text: 'Your shrink step uses `if`. After one removal, is the window still valid? What should keep shrinking it?', tag: 'window.drain.while_not_if' },
-  { id: 'h3', slug: 'daily-temperatures', when: '4 weeks ago', levels: 1, outcome: 'solved', ce: '[3, 1, 2]', text: 'Which days are still waiting for a warmer one when you reach index 2? Does your stack keep all of them?', tag: 'stack.content.unresolved_only' },
-  { id: 'h4', slug: 'permutation-in-string', when: '5 weeks ago', levels: 5, outcome: 'assisted', ce: 's1="ab", s2="ba"', text: 'Reference solution revealed after level 4.', tag: 'window.validity.count_match' },
-  { id: 'h5', slug: 'coin-change', when: '6 weeks ago', levels: 2, outcome: 'open', ce: 'coins=[2], amount=3', text: 'What does dp[3] hold when no combination reaches 3? Is 0 a safe value for "impossible"?', tag: 'dp.base.initialized' },
-  { id: 'h6', slug: 'longest-repeating-character-replacement', when: '7 weeks ago', levels: 2, outcome: 'solved', ce: '"AABA", k=0', text: 'When the window becomes invalid, move left by one. Does your loop move it further than that?', tag: 'window.monotone.left_nondecreasing' },
-]
-
 /* ---------- blind spots (memory clusters) ---------- */
 export const BLIND_SPOTS = [
   {

@@ -157,12 +157,3 @@ def test_streak_math():
     assert streaks({today - timedelta(days=2)}, today) == (0, 1)
 
 
-async def test_trace_endpoint_is_private():
-    c = await client('dave_test')
-    await c.patch('/api/me', json={'username': 'dave_t'})
-    a = (await c.post('/api/attempts', json={'slug': SLUG, 'code': 'x', 'verdict': 'wrong_answer', 'passed': 0,
-                                             'total': 1, 'trace': {'steps': [{'line': 7}]}})).json()
-    assert (await c.get(f"/api/attempts/{a['id']}/trace")).json()['trace']['steps'][0]['line'] == 7
-    other = await client('erin_test')
-    assert (await other.get(f"/api/attempts/{a['id']}/trace")).status_code == 404
-    assert (await other.get('/api/attempts/not-a-uuid/trace')).status_code == 422

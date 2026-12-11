@@ -717,7 +717,7 @@ All routes are under `/api`. In development, interactive docs are at `/api/docs`
 | GET | `/questions/{slug}/notes` | Its notes |
 | POST | `/questions/{slug}/expected` | Expected output for a custom input |
 | GET | `/questions/{slug}/oracle` | Reference + generators, only after a failed attempt |
-| POST | `/attempts` · GET `/questions/{slug}/attempts` · GET `/attempts/{id}/trace` | Attempts |
+| POST | `/attempts` · GET `/questions/{slug}/attempts` | Attempts |
 | POST | `/runs` · POST `/runs/{id}/resume` | Agent runs (SSE) |
 | POST | `/chat` · POST `/chat/reveal` | Tutor and coach (SSE), held solutions |
 | GET / POST / PUT / DELETE | `/chats`, `/chats/{id}` | Saved chat threads |

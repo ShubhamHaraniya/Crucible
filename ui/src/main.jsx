@@ -30,7 +30,7 @@ const Privacy = lazy(() => PAGES.notfound().then((m) => ({ default: m.Privacy })
 
 /*  Route map (mirrors the FastAPI resources it will call later)
     /                  landing
-    /signin            OAuth (Google, GitHub) + email link
+    /signin            OAuth (Google) + email link
     /onboarding        username → avatar → API key
     /today             next problem + queue, roadmap, week goal, habits (/dashboard redirects here)
     /problems          NeetCode 75 / 150 (?list, ?pattern, ?status)

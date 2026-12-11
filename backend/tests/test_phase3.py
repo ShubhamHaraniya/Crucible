@@ -672,7 +672,7 @@ async def test_prefs_and_plan_drive_today():
     r = await c.patch('/api/me', json={'track': 'nc75', 'prefs': {'week_goal': 7, 'interview': 'month', 'hours': 5,
                       'weak': ['Trees'], 'plan': {'start': date.today().isoformat(), 'days': [['invert-binary-tree'], [], [], [], [], [], []]}}})
     assert r.status_code == 200 and r.json()['prefs']['week_goal'] == 7 and 'pins' not in r.json()['prefs']
-    from datetime import datetime, timezone
+    from datetime import datetime
     tz = -round((datetime.now().astimezone().utcoffset()).total_seconds() / 60)  # this machine's local day, as a browser sends it
     t = (await c.get(f'/api/today?tz={tz}')).json()
     assert t['next']['slug'] == 'invert-binary-tree' and t['next']['kind'] == 'plan' and t['week_goal'] == 7
@@ -740,7 +740,7 @@ async def test_verify_reset_export_and_delete_account():
         await db.commit()
     auth._mail_asks.clear()
     c = AsyncClient(transport=ASGITransport(app=app), base_url='http://test')
-    assert (await c.get('/api/auth/providers')).json() == {'google': False, 'github': False, 'dev': True, 'mail': False}
+    assert (await c.get('/api/auth/providers')).json() == {'google': False, 'dev': True, 'mail': False}
     body = {'email': 'grace@acct.test', 'password': 'first password'}
     assert (await c.post('/api/auth/email/signup', json=body)).status_code == 201
     assert (await c.get('/api/me')).json()['email_verified'] is False

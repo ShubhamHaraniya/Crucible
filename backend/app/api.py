@@ -284,14 +284,6 @@ async def list_attempts(slug: str, me: User = Depends(current_user), db: AsyncSe
     return [attempt_out(a, q.slug) for a in rows]
 
 
-@router.get('/attempts/{attempt_id}/trace')
-async def get_trace(attempt_id: uuid.UUID, me: User = Depends(current_user), db: AsyncSession = Depends(get_db)):
-    a = await db.scalar(select(Attempt).where(Attempt.id == attempt_id, Attempt.user_id == me.id))
-    if a is None:
-        raise HTTPException(404)
-    return {'trace': a.trace}
-
-
 # ---------------------------------------------------------------- stats
 def streaks(days: set[date], today: date) -> tuple[int, int]:
     """(current, best). The current streak still counts if the last active day was yesterday."""
@@ -403,8 +395,6 @@ from sse_starlette.sse import EventSourceResponse
 
 from . import agent
 from .auth import decrypt_secret, encrypt_secret
-from .db import FailureSignature, ProviderKey
-
 from typing import Literal as _Literal
 from pydantic import Field as _Field
 Provider = _Literal['google_genai', 'groq', 'anthropic', 'openai']

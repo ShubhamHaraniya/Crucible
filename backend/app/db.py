@@ -47,8 +47,6 @@ class Settings:
     frontend_url = os.getenv('FRONTEND_URL', 'http://localhost:5173')
     google_id = os.getenv('GOOGLE_CLIENT_ID', '')
     google_secret = os.getenv('GOOGLE_CLIENT_SECRET', '')
-    github_id = os.getenv('GITHUB_CLIENT_ID', '')
-    github_secret = os.getenv('GITHUB_CLIENT_SECRET', '')
 
     @property
     def is_dev(self) -> bool:
@@ -123,7 +121,7 @@ def _now():
 class User(Base):
     __tablename__ = 'users'
     id: Mapped[uuid.UUID] = _uuid()
-    provider: Mapped[str] = mapped_column(String(16))             # google | github | email | dev
+    provider: Mapped[str] = mapped_column(String(16))             # google | email | dev
     provider_sub: Mapped[str] = mapped_column(String(128))
     email: Mapped[str | None] = mapped_column(CITEXT)
     name: Mapped[str | None] = mapped_column(String(120))
