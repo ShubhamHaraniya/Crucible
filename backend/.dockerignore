@@ -1,0 +1,18 @@
+# Never in the image: secrets, local environments, caches, admin-only content
+.env
+.env.*
+!.env.example
+.neon
+.venv/
+node_modules/
+__pycache__/
+*.pyc
+.pytest_cache/
+*.egg-info/
+tests/
+content/drafts/
+eval-report.json
+eval-rag-report.json
+neon.ts
+package.json
+package-lock.json

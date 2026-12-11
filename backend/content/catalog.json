@@ -1,0 +1,1427 @@
+[
+ {
+  "slug": "contains-duplicate",
+  "title": "Contains Duplicate",
+  "pattern": "Arrays & Hashing",
+  "difficulty": "Easy",
+  "lists": {
+   "nc150": 1,
+   "nc75": 1
+  }
+ },
+ {
+  "slug": "valid-anagram",
+  "title": "Valid Anagram",
+  "pattern": "Arrays & Hashing",
+  "difficulty": "Easy",
+  "lists": {
+   "nc150": 2,
+   "nc75": 2
+  }
+ },
+ {
+  "slug": "two-sum",
+  "title": "Two Sum",
+  "pattern": "Arrays & Hashing",
+  "difficulty": "Easy",
+  "lists": {
+   "nc150": 3,
+   "nc75": 3
+  }
+ },
+ {
+  "slug": "group-anagrams",
+  "title": "Group Anagrams",
+  "pattern": "Arrays & Hashing",
+  "difficulty": "Medium",
+  "lists": {
+   "nc150": 4,
+   "nc75": 4
+  }
+ },
+ {
+  "slug": "top-k-frequent-elements",
+  "title": "Top K Frequent Elements",
+  "pattern": "Arrays & Hashing",
+  "difficulty": "Medium",
+  "lists": {
+   "nc150": 5,
+   "nc75": 5
+  }
+ },
+ {
+  "slug": "encode-and-decode-strings",
+  "title": "Encode and Decode Strings",
+  "pattern": "Arrays & Hashing",
+  "difficulty": "Medium",
+  "lists": {
+   "nc150": 6,
+   "nc75": 6
+  }
+ },
+ {
+  "slug": "product-of-array-except-self",
+  "title": "Product of Array Except Self",
+  "pattern": "Arrays & Hashing",
+  "difficulty": "Medium",
+  "lists": {
+   "nc150": 7,
+   "nc75": 7
+  }
+ },
+ {
+  "slug": "valid-sudoku",
+  "title": "Valid Sudoku",
+  "pattern": "Arrays & Hashing",
+  "difficulty": "Medium",
+  "lists": {
+   "nc150": 8
+  }
+ },
+ {
+  "slug": "longest-consecutive-sequence",
+  "title": "Longest Consecutive Sequence",
+  "pattern": "Arrays & Hashing",
+  "difficulty": "Medium",
+  "lists": {
+   "nc150": 9,
+   "nc75": 8
+  }
+ },
+ {
+  "slug": "valid-palindrome",
+  "title": "Valid Palindrome",
+  "pattern": "Two Pointers",
+  "difficulty": "Easy",
+  "lists": {
+   "nc150": 10,
+   "nc75": 9
+  }
+ },
+ {
+  "slug": "two-sum-ii-input-array-is-sorted",
+  "title": "Two Sum II - Input Array Is Sorted",
+  "pattern": "Two Pointers",
+  "difficulty": "Medium",
+  "lists": {
+   "nc150": 11
+  }
+ },
+ {
+  "slug": "3sum",
+  "title": "3Sum",
+  "pattern": "Two Pointers",
+  "difficulty": "Medium",
+  "lists": {
+   "nc150": 12,
+   "nc75": 10
+  }
+ },
+ {
+  "slug": "container-with-most-water",
+  "title": "Container With Most Water",
+  "pattern": "Two Pointers",
+  "difficulty": "Medium",
+  "lists": {
+   "nc150": 13,
+   "nc75": 11
+  }
+ },
+ {
+  "slug": "trapping-rain-water",
+  "title": "Trapping Rain Water",
+  "pattern": "Two Pointers",
+  "difficulty": "Hard",
+  "lists": {
+   "nc150": 14
+  }
+ },
+ {
+  "slug": "best-time-to-buy-and-sell-stock",
+  "title": "Best Time to Buy and Sell Stock",
+  "pattern": "Sliding Window",
+  "difficulty": "Easy",
+  "lists": {
+   "nc150": 15,
+   "nc75": 12
+  }
+ },
+ {
+  "slug": "longest-substring-without-repeating-characters",
+  "title": "Longest Substring Without Repeating Characters",
+  "pattern": "Sliding Window",
+  "difficulty": "Medium",
+  "lists": {
+   "nc150": 16,
+   "nc75": 13
+  }
+ },
+ {
+  "slug": "longest-repeating-character-replacement",
+  "title": "Longest Repeating Character Replacement",
+  "pattern": "Sliding Window",
+  "difficulty": "Medium",
+  "lists": {
+   "nc150": 17,
+   "nc75": 14
+  }
+ },
+ {
+  "slug": "permutation-in-string",
+  "title": "Permutation in String",
+  "pattern": "Sliding Window",
+  "difficulty": "Medium",
+  "lists": {
+   "nc150": 18
+  }
+ },
+ {
+  "slug": "minimum-window-substring",
+  "title": "Minimum Window Substring",
+  "pattern": "Sliding Window",
+  "difficulty": "Hard",
+  "lists": {
+   "nc150": 19,
+   "nc75": 15
+  }
+ },
+ {
+  "slug": "sliding-window-maximum",
+  "title": "Sliding Window Maximum",
+  "pattern": "Sliding Window",
+  "difficulty": "Hard",
+  "lists": {
+   "nc150": 20
+  }
+ },
+ {
+  "slug": "valid-parentheses",
+  "title": "Valid Parentheses",
+  "pattern": "Stack",
+  "difficulty": "Easy",
+  "lists": {
+   "nc150": 21,
+   "nc75": 16
+  }
+ },
+ {
+  "slug": "min-stack",
+  "title": "Min Stack",
+  "pattern": "Stack",
+  "difficulty": "Medium",
+  "lists": {
+   "nc150": 22
+  }
+ },
+ {
+  "slug": "evaluate-reverse-polish-notation",
+  "title": "Evaluate Reverse Polish Notation",
+  "pattern": "Stack",
+  "difficulty": "Medium",
+  "lists": {
+   "nc150": 23
+  }
+ },
+ {
+  "slug": "generate-parentheses",
+  "title": "Generate Parentheses",
+  "pattern": "Stack",
+  "difficulty": "Medium",
+  "lists": {
+   "nc150": 24
+  }
+ },
+ {
+  "slug": "daily-temperatures",
+  "title": "Daily Temperatures",
+  "pattern": "Stack",
+  "difficulty": "Medium",
+  "lists": {
+   "nc150": 25
+  }
+ },
+ {
+  "slug": "car-fleet",
+  "title": "Car Fleet",
+  "pattern": "Stack",
+  "difficulty": "Medium",
+  "lists": {
+   "nc150": 26
+  }
+ },
+ {
+  "slug": "largest-rectangle-in-histogram",
+  "title": "Largest Rectangle in Histogram",
+  "pattern": "Stack",
+  "difficulty": "Hard",
+  "lists": {
+   "nc150": 27
+  }
+ },
+ {
+  "slug": "binary-search",
+  "title": "Binary Search",
+  "pattern": "Binary Search",
+  "difficulty": "Easy",
+  "lists": {
+   "nc150": 28
+  }
+ },
+ {
+  "slug": "search-a-2d-matrix",
+  "title": "Search a 2D Matrix",
+  "pattern": "Binary Search",
+  "difficulty": "Medium",
+  "lists": {
+   "nc150": 29
+  }
+ },
+ {
+  "slug": "koko-eating-bananas",
+  "title": "Koko Eating Bananas",
+  "pattern": "Binary Search",
+  "difficulty": "Medium",
+  "lists": {
+   "nc150": 30
+  }
+ },
+ {
+  "slug": "find-minimum-in-rotated-sorted-array",
+  "title": "Find Minimum in Rotated Sorted Array",
+  "pattern": "Binary Search",
+  "difficulty": "Medium",
+  "lists": {
+   "nc150": 31,
+   "nc75": 17
+  }
+ },
+ {
+  "slug": "search-in-rotated-sorted-array",
+  "title": "Search in Rotated Sorted Array",
+  "pattern": "Binary Search",
+  "difficulty": "Medium",
+  "lists": {
+   "nc150": 32,
+   "nc75": 18
+  }
+ },
+ {
+  "slug": "time-based-key-value-store",
+  "title": "Time Based Key-Value Store",
+  "pattern": "Binary Search",
+  "difficulty": "Medium",
+  "lists": {
+   "nc150": 33
+  }
+ },
+ {
+  "slug": "median-of-two-sorted-arrays",
+  "title": "Median of Two Sorted Arrays",
+  "pattern": "Binary Search",
+  "difficulty": "Hard",
+  "lists": {
+   "nc150": 34
+  }
+ },
+ {
+  "slug": "reverse-linked-list",
+  "title": "Reverse Linked List",
+  "pattern": "Linked List",
+  "difficulty": "Easy",
+  "lists": {
+   "nc150": 35,
+   "nc75": 19
+  }
+ },
+ {
+  "slug": "merge-two-sorted-lists",
+  "title": "Merge Two Sorted Lists",
+  "pattern": "Linked List",
+  "difficulty": "Easy",
+  "lists": {
+   "nc150": 36,
+   "nc75": 20
+  }
+ },
+ {
+  "slug": "linked-list-cycle",
+  "title": "Linked List Cycle",
+  "pattern": "Linked List",
+  "difficulty": "Easy",
+  "lists": {
+   "nc150": 37,
+   "nc75": 21
+  }
+ },
+ {
+  "slug": "reorder-list",
+  "title": "Reorder List",
+  "pattern": "Linked List",
+  "difficulty": "Medium",
+  "lists": {
+   "nc150": 38,
+   "nc75": 22
+  }
+ },
+ {
+  "slug": "remove-nth-node-from-end-of-list",
+  "title": "Remove Nth Node From End of List",
+  "pattern": "Linked List",
+  "difficulty": "Medium",
+  "lists": {
+   "nc150": 39,
+   "nc75": 23
+  }
+ },
+ {
+  "slug": "copy-list-with-random-pointer",
+  "title": "Copy List with Random Pointer",
+  "pattern": "Linked List",
+  "difficulty": "Medium",
+  "lists": {
+   "nc150": 40
+  }
+ },
+ {
+  "slug": "add-two-numbers",
+  "title": "Add Two Numbers",
+  "pattern": "Linked List",
+  "difficulty": "Medium",
+  "lists": {
+   "nc150": 41
+  }
+ },
+ {
+  "slug": "find-the-duplicate-number",
+  "title": "Find the Duplicate Number",
+  "pattern": "Linked List",
+  "difficulty": "Medium",
+  "lists": {
+   "nc150": 42
+  }
+ },
+ {
+  "slug": "lru-cache",
+  "title": "LRU Cache",
+  "pattern": "Linked List",
+  "difficulty": "Medium",
+  "lists": {
+   "nc150": 43
+  }
+ },
+ {
+  "slug": "merge-k-sorted-lists",
+  "title": "Merge k Sorted Lists",
+  "pattern": "Linked List",
+  "difficulty": "Hard",
+  "lists": {
+   "nc150": 44,
+   "nc75": 24
+  }
+ },
+ {
+  "slug": "reverse-nodes-in-k-group",
+  "title": "Reverse Nodes in k-Group",
+  "pattern": "Linked List",
+  "difficulty": "Hard",
+  "lists": {
+   "nc150": 45
+  }
+ },
+ {
+  "slug": "invert-binary-tree",
+  "title": "Invert Binary Tree",
+  "pattern": "Trees",
+  "difficulty": "Easy",
+  "lists": {
+   "nc150": 46,
+   "nc75": 25
+  }
+ },
+ {
+  "slug": "maximum-depth-of-binary-tree",
+  "title": "Maximum Depth of Binary Tree",
+  "pattern": "Trees",
+  "difficulty": "Easy",
+  "lists": {
+   "nc150": 47,
+   "nc75": 26
+  }
+ },
+ {
+  "slug": "diameter-of-binary-tree",
+  "title": "Diameter of Binary Tree",
+  "pattern": "Trees",
+  "difficulty": "Easy",
+  "lists": {
+   "nc150": 48
+  }
+ },
+ {
+  "slug": "balanced-binary-tree",
+  "title": "Balanced Binary Tree",
+  "pattern": "Trees",
+  "difficulty": "Easy",
+  "lists": {
+   "nc150": 49
+  }
+ },
+ {
+  "slug": "same-tree",
+  "title": "Same Tree",
+  "pattern": "Trees",
+  "difficulty": "Easy",
+  "lists": {
+   "nc150": 50,
+   "nc75": 27
+  }
+ },
+ {
+  "slug": "subtree-of-another-tree",
+  "title": "Subtree of Another Tree",
+  "pattern": "Trees",
+  "difficulty": "Easy",
+  "lists": {
+   "nc150": 51,
+   "nc75": 28
+  }
+ },
+ {
+  "slug": "lowest-common-ancestor-of-a-binary-search-tree",
+  "title": "Lowest Common Ancestor of a Binary Search Tree",
+  "pattern": "Trees",
+  "difficulty": "Medium",
+  "lists": {
+   "nc150": 52,
+   "nc75": 29
+  }
+ },
+ {
+  "slug": "binary-tree-level-order-traversal",
+  "title": "Binary Tree Level Order Traversal",
+  "pattern": "Trees",
+  "difficulty": "Medium",
+  "lists": {
+   "nc150": 53,
+   "nc75": 30
+  }
+ },
+ {
+  "slug": "binary-tree-right-side-view",
+  "title": "Binary Tree Right Side View",
+  "pattern": "Trees",
+  "difficulty": "Medium",
+  "lists": {
+   "nc150": 54
+  }
+ },
+ {
+  "slug": "count-good-nodes-in-binary-tree",
+  "title": "Count Good Nodes in Binary Tree",
+  "pattern": "Trees",
+  "difficulty": "Medium",
+  "lists": {
+   "nc150": 55
+  }
+ },
+ {
+  "slug": "validate-binary-search-tree",
+  "title": "Validate Binary Search Tree",
+  "pattern": "Trees",
+  "difficulty": "Medium",
+  "lists": {
+   "nc150": 56,
+   "nc75": 31
+  }
+ },
+ {
+  "slug": "kth-smallest-element-in-a-bst",
+  "title": "Kth Smallest Element in a BST",
+  "pattern": "Trees",
+  "difficulty": "Medium",
+  "lists": {
+   "nc150": 57,
+   "nc75": 32
+  }
+ },
+ {
+  "slug": "construct-binary-tree-from-preorder-and-inorder-traversal",
+  "title": "Construct Binary Tree from Preorder and Inorder Traversal",
+  "pattern": "Trees",
+  "difficulty": "Medium",
+  "lists": {
+   "nc150": 58,
+   "nc75": 33
+  }
+ },
+ {
+  "slug": "binary-tree-maximum-path-sum",
+  "title": "Binary Tree Maximum Path Sum",
+  "pattern": "Trees",
+  "difficulty": "Hard",
+  "lists": {
+   "nc150": 59,
+   "nc75": 34
+  }
+ },
+ {
+  "slug": "serialize-and-deserialize-binary-tree",
+  "title": "Serialize and Deserialize Binary Tree",
+  "pattern": "Trees",
+  "difficulty": "Hard",
+  "lists": {
+   "nc150": 60,
+   "nc75": 35
+  }
+ },
+ {
+  "slug": "implement-trie-prefix-tree",
+  "title": "Implement Trie (Prefix Tree)",
+  "pattern": "Tries",
+  "difficulty": "Medium",
+  "lists": {
+   "nc150": 61,
+   "nc75": 36
+  }
+ },
+ {
+  "slug": "design-add-and-search-words-data-structure",
+  "title": "Design Add and Search Words Data Structure",
+  "pattern": "Tries",
+  "difficulty": "Medium",
+  "lists": {
+   "nc150": 62,
+   "nc75": 37
+  }
+ },
+ {
+  "slug": "word-search-ii",
+  "title": "Word Search II",
+  "pattern": "Tries",
+  "difficulty": "Hard",
+  "lists": {
+   "nc150": 63,
+   "nc75": 38
+  }
+ },
+ {
+  "slug": "kth-largest-element-in-a-stream",
+  "title": "Kth Largest Element in a Stream",
+  "pattern": "Heap / Priority Queue",
+  "difficulty": "Easy",
+  "lists": {
+   "nc150": 64
+  }
+ },
+ {
+  "slug": "last-stone-weight",
+  "title": "Last Stone Weight",
+  "pattern": "Heap / Priority Queue",
+  "difficulty": "Easy",
+  "lists": {
+   "nc150": 65
+  }
+ },
+ {
+  "slug": "k-closest-points-to-origin",
+  "title": "K Closest Points to Origin",
+  "pattern": "Heap / Priority Queue",
+  "difficulty": "Medium",
+  "lists": {
+   "nc150": 66
+  }
+ },
+ {
+  "slug": "kth-largest-element-in-an-array",
+  "title": "Kth Largest Element in an Array",
+  "pattern": "Heap / Priority Queue",
+  "difficulty": "Medium",
+  "lists": {
+   "nc150": 67
+  }
+ },
+ {
+  "slug": "task-scheduler",
+  "title": "Task Scheduler",
+  "pattern": "Heap / Priority Queue",
+  "difficulty": "Medium",
+  "lists": {
+   "nc150": 68
+  }
+ },
+ {
+  "slug": "design-twitter",
+  "title": "Design Twitter",
+  "pattern": "Heap / Priority Queue",
+  "difficulty": "Medium",
+  "lists": {
+   "nc150": 69
+  }
+ },
+ {
+  "slug": "find-median-from-data-stream",
+  "title": "Find Median from Data Stream",
+  "pattern": "Heap / Priority Queue",
+  "difficulty": "Hard",
+  "lists": {
+   "nc150": 70,
+   "nc75": 39
+  }
+ },
+ {
+  "slug": "subsets",
+  "title": "Subsets",
+  "pattern": "Backtracking",
+  "difficulty": "Medium",
+  "lists": {
+   "nc150": 71
+  }
+ },
+ {
+  "slug": "combination-sum",
+  "title": "Combination Sum",
+  "pattern": "Backtracking",
+  "difficulty": "Medium",
+  "lists": {
+   "nc150": 72,
+   "nc75": 40
+  }
+ },
+ {
+  "slug": "combination-sum-ii",
+  "title": "Combination Sum II",
+  "pattern": "Backtracking",
+  "difficulty": "Medium",
+  "lists": {
+   "nc150": 73
+  }
+ },
+ {
+  "slug": "permutations",
+  "title": "Permutations",
+  "pattern": "Backtracking",
+  "difficulty": "Medium",
+  "lists": {
+   "nc150": 74
+  }
+ },
+ {
+  "slug": "subsets-ii",
+  "title": "Subsets II",
+  "pattern": "Backtracking",
+  "difficulty": "Medium",
+  "lists": {
+   "nc150": 75
+  }
+ },
+ {
+  "slug": "word-search",
+  "title": "Word Search",
+  "pattern": "Backtracking",
+  "difficulty": "Medium",
+  "lists": {
+   "nc150": 76,
+   "nc75": 41
+  }
+ },
+ {
+  "slug": "palindrome-partitioning",
+  "title": "Palindrome Partitioning",
+  "pattern": "Backtracking",
+  "difficulty": "Medium",
+  "lists": {
+   "nc150": 77
+  }
+ },
+ {
+  "slug": "letter-combinations-of-a-phone-number",
+  "title": "Letter Combinations of a Phone Number",
+  "pattern": "Backtracking",
+  "difficulty": "Medium",
+  "lists": {
+   "nc150": 78
+  }
+ },
+ {
+  "slug": "n-queens",
+  "title": "N-Queens",
+  "pattern": "Backtracking",
+  "difficulty": "Hard",
+  "lists": {
+   "nc150": 79
+  }
+ },
+ {
+  "slug": "number-of-islands",
+  "title": "Number of Islands",
+  "pattern": "Graphs",
+  "difficulty": "Medium",
+  "lists": {
+   "nc150": 80,
+   "nc75": 42
+  }
+ },
+ {
+  "slug": "max-area-of-island",
+  "title": "Max Area of Island",
+  "pattern": "Graphs",
+  "difficulty": "Medium",
+  "lists": {
+   "nc150": 81
+  }
+ },
+ {
+  "slug": "clone-graph",
+  "title": "Clone Graph",
+  "pattern": "Graphs",
+  "difficulty": "Medium",
+  "lists": {
+   "nc150": 82,
+   "nc75": 43
+  }
+ },
+ {
+  "slug": "walls-and-gates",
+  "title": "Walls and Gates",
+  "pattern": "Graphs",
+  "difficulty": "Medium",
+  "lists": {
+   "nc150": 83
+  }
+ },
+ {
+  "slug": "rotting-oranges",
+  "title": "Rotting Oranges",
+  "pattern": "Graphs",
+  "difficulty": "Medium",
+  "lists": {
+   "nc150": 84
+  }
+ },
+ {
+  "slug": "pacific-atlantic-water-flow",
+  "title": "Pacific Atlantic Water Flow",
+  "pattern": "Graphs",
+  "difficulty": "Medium",
+  "lists": {
+   "nc150": 85,
+   "nc75": 44
+  }
+ },
+ {
+  "slug": "surrounded-regions",
+  "title": "Surrounded Regions",
+  "pattern": "Graphs",
+  "difficulty": "Medium",
+  "lists": {
+   "nc150": 86
+  }
+ },
+ {
+  "slug": "course-schedule",
+  "title": "Course Schedule",
+  "pattern": "Graphs",
+  "difficulty": "Medium",
+  "lists": {
+   "nc150": 87,
+   "nc75": 45
+  }
+ },
+ {
+  "slug": "course-schedule-ii",
+  "title": "Course Schedule II",
+  "pattern": "Graphs",
+  "difficulty": "Medium",
+  "lists": {
+   "nc150": 88
+  }
+ },
+ {
+  "slug": "graph-valid-tree",
+  "title": "Graph Valid Tree",
+  "pattern": "Graphs",
+  "difficulty": "Medium",
+  "lists": {
+   "nc150": 89,
+   "nc75": 46
+  }
+ },
+ {
+  "slug": "number-of-connected-components-in-an-undirected-graph",
+  "title": "Number of Connected Components in an Undirected Graph",
+  "pattern": "Graphs",
+  "difficulty": "Medium",
+  "lists": {
+   "nc150": 90,
+   "nc75": 47
+  }
+ },
+ {
+  "slug": "redundant-connection",
+  "title": "Redundant Connection",
+  "pattern": "Graphs",
+  "difficulty": "Medium",
+  "lists": {
+   "nc150": 91
+  }
+ },
+ {
+  "slug": "word-ladder",
+  "title": "Word Ladder",
+  "pattern": "Graphs",
+  "difficulty": "Hard",
+  "lists": {
+   "nc150": 92
+  }
+ },
+ {
+  "slug": "network-delay-time",
+  "title": "Network Delay Time",
+  "pattern": "Advanced Graphs",
+  "difficulty": "Medium",
+  "lists": {
+   "nc150": 93
+  }
+ },
+ {
+  "slug": "reconstruct-itinerary",
+  "title": "Reconstruct Itinerary",
+  "pattern": "Advanced Graphs",
+  "difficulty": "Hard",
+  "lists": {
+   "nc150": 94
+  }
+ },
+ {
+  "slug": "min-cost-to-connect-all-points",
+  "title": "Min Cost to Connect All Points",
+  "pattern": "Advanced Graphs",
+  "difficulty": "Medium",
+  "lists": {
+   "nc150": 95
+  }
+ },
+ {
+  "slug": "swim-in-rising-water",
+  "title": "Swim in Rising Water",
+  "pattern": "Advanced Graphs",
+  "difficulty": "Hard",
+  "lists": {
+   "nc150": 96
+  }
+ },
+ {
+  "slug": "alien-dictionary",
+  "title": "Alien Dictionary",
+  "pattern": "Advanced Graphs",
+  "difficulty": "Hard",
+  "lists": {
+   "nc150": 97,
+   "nc75": 48
+  }
+ },
+ {
+  "slug": "cheapest-flights-within-k-stops",
+  "title": "Cheapest Flights Within K Stops",
+  "pattern": "Advanced Graphs",
+  "difficulty": "Medium",
+  "lists": {
+   "nc150": 98
+  }
+ },
+ {
+  "slug": "climbing-stairs",
+  "title": "Climbing Stairs",
+  "pattern": "1-D DP",
+  "difficulty": "Easy",
+  "lists": {
+   "nc150": 99,
+   "nc75": 49
+  }
+ },
+ {
+  "slug": "min-cost-climbing-stairs",
+  "title": "Min Cost Climbing Stairs",
+  "pattern": "1-D DP",
+  "difficulty": "Easy",
+  "lists": {
+   "nc150": 100
+  }
+ },
+ {
+  "slug": "house-robber",
+  "title": "House Robber",
+  "pattern": "1-D DP",
+  "difficulty": "Medium",
+  "lists": {
+   "nc150": 101,
+   "nc75": 50
+  }
+ },
+ {
+  "slug": "house-robber-ii",
+  "title": "House Robber II",
+  "pattern": "1-D DP",
+  "difficulty": "Medium",
+  "lists": {
+   "nc150": 102,
+   "nc75": 51
+  }
+ },
+ {
+  "slug": "longest-palindromic-substring",
+  "title": "Longest Palindromic Substring",
+  "pattern": "1-D DP",
+  "difficulty": "Medium",
+  "lists": {
+   "nc150": 103,
+   "nc75": 52
+  }
+ },
+ {
+  "slug": "palindromic-substrings",
+  "title": "Palindromic Substrings",
+  "pattern": "1-D DP",
+  "difficulty": "Medium",
+  "lists": {
+   "nc150": 104,
+   "nc75": 53
+  }
+ },
+ {
+  "slug": "decode-ways",
+  "title": "Decode Ways",
+  "pattern": "1-D DP",
+  "difficulty": "Medium",
+  "lists": {
+   "nc150": 105,
+   "nc75": 54
+  }
+ },
+ {
+  "slug": "coin-change",
+  "title": "Coin Change",
+  "pattern": "1-D DP",
+  "difficulty": "Medium",
+  "lists": {
+   "nc150": 106,
+   "nc75": 55
+  }
+ },
+ {
+  "slug": "maximum-product-subarray",
+  "title": "Maximum Product Subarray",
+  "pattern": "1-D DP",
+  "difficulty": "Medium",
+  "lists": {
+   "nc150": 107,
+   "nc75": 56
+  }
+ },
+ {
+  "slug": "word-break",
+  "title": "Word Break",
+  "pattern": "1-D DP",
+  "difficulty": "Medium",
+  "lists": {
+   "nc150": 108,
+   "nc75": 57
+  }
+ },
+ {
+  "slug": "longest-increasing-subsequence",
+  "title": "Longest Increasing Subsequence",
+  "pattern": "1-D DP",
+  "difficulty": "Medium",
+  "lists": {
+   "nc150": 109,
+   "nc75": 58
+  }
+ },
+ {
+  "slug": "partition-equal-subset-sum",
+  "title": "Partition Equal Subset Sum",
+  "pattern": "1-D DP",
+  "difficulty": "Medium",
+  "lists": {
+   "nc150": 110
+  }
+ },
+ {
+  "slug": "unique-paths",
+  "title": "Unique Paths",
+  "pattern": "2-D DP",
+  "difficulty": "Medium",
+  "lists": {
+   "nc150": 111,
+   "nc75": 59
+  }
+ },
+ {
+  "slug": "longest-common-subsequence",
+  "title": "Longest Common Subsequence",
+  "pattern": "2-D DP",
+  "difficulty": "Medium",
+  "lists": {
+   "nc150": 112,
+   "nc75": 60
+  }
+ },
+ {
+  "slug": "best-time-to-buy-and-sell-stock-with-cooldown",
+  "title": "Best Time to Buy and Sell Stock with Cooldown",
+  "pattern": "2-D DP",
+  "difficulty": "Medium",
+  "lists": {
+   "nc150": 113
+  }
+ },
+ {
+  "slug": "coin-change-ii",
+  "title": "Coin Change II",
+  "pattern": "2-D DP",
+  "difficulty": "Medium",
+  "lists": {
+   "nc150": 114
+  }
+ },
+ {
+  "slug": "target-sum",
+  "title": "Target Sum",
+  "pattern": "2-D DP",
+  "difficulty": "Medium",
+  "lists": {
+   "nc150": 115
+  }
+ },
+ {
+  "slug": "interleaving-string",
+  "title": "Interleaving String",
+  "pattern": "2-D DP",
+  "difficulty": "Medium",
+  "lists": {
+   "nc150": 116
+  }
+ },
+ {
+  "slug": "longest-increasing-path-in-a-matrix",
+  "title": "Longest Increasing Path in a Matrix",
+  "pattern": "2-D DP",
+  "difficulty": "Hard",
+  "lists": {
+   "nc150": 117
+  }
+ },
+ {
+  "slug": "distinct-subsequences",
+  "title": "Distinct Subsequences",
+  "pattern": "2-D DP",
+  "difficulty": "Hard",
+  "lists": {
+   "nc150": 118
+  }
+ },
+ {
+  "slug": "edit-distance",
+  "title": "Edit Distance",
+  "pattern": "2-D DP",
+  "difficulty": "Medium",
+  "lists": {
+   "nc150": 119
+  }
+ },
+ {
+  "slug": "burst-balloons",
+  "title": "Burst Balloons",
+  "pattern": "2-D DP",
+  "difficulty": "Hard",
+  "lists": {
+   "nc150": 120
+  }
+ },
+ {
+  "slug": "regular-expression-matching",
+  "title": "Regular Expression Matching",
+  "pattern": "2-D DP",
+  "difficulty": "Hard",
+  "lists": {
+   "nc150": 121
+  }
+ },
+ {
+  "slug": "maximum-subarray",
+  "title": "Maximum Subarray",
+  "pattern": "Greedy",
+  "difficulty": "Medium",
+  "lists": {
+   "nc150": 122,
+   "nc75": 61
+  }
+ },
+ {
+  "slug": "jump-game",
+  "title": "Jump Game",
+  "pattern": "Greedy",
+  "difficulty": "Medium",
+  "lists": {
+   "nc150": 123,
+   "nc75": 62
+  }
+ },
+ {
+  "slug": "jump-game-ii",
+  "title": "Jump Game II",
+  "pattern": "Greedy",
+  "difficulty": "Medium",
+  "lists": {
+   "nc150": 124
+  }
+ },
+ {
+  "slug": "gas-station",
+  "title": "Gas Station",
+  "pattern": "Greedy",
+  "difficulty": "Medium",
+  "lists": {
+   "nc150": 125
+  }
+ },
+ {
+  "slug": "hand-of-straights",
+  "title": "Hand of Straights",
+  "pattern": "Greedy",
+  "difficulty": "Medium",
+  "lists": {
+   "nc150": 126
+  }
+ },
+ {
+  "slug": "merge-triplets-to-form-target-triplet",
+  "title": "Merge Triplets to Form Target Triplet",
+  "pattern": "Greedy",
+  "difficulty": "Medium",
+  "lists": {
+   "nc150": 127
+  }
+ },
+ {
+  "slug": "partition-labels",
+  "title": "Partition Labels",
+  "pattern": "Greedy",
+  "difficulty": "Medium",
+  "lists": {
+   "nc150": 128
+  }
+ },
+ {
+  "slug": "valid-parenthesis-string",
+  "title": "Valid Parenthesis String",
+  "pattern": "Greedy",
+  "difficulty": "Medium",
+  "lists": {
+   "nc150": 129
+  }
+ },
+ {
+  "slug": "insert-interval",
+  "title": "Insert Interval",
+  "pattern": "Intervals",
+  "difficulty": "Medium",
+  "lists": {
+   "nc150": 130,
+   "nc75": 63
+  }
+ },
+ {
+  "slug": "merge-intervals",
+  "title": "Merge Intervals",
+  "pattern": "Intervals",
+  "difficulty": "Medium",
+  "lists": {
+   "nc150": 131,
+   "nc75": 64
+  }
+ },
+ {
+  "slug": "non-overlapping-intervals",
+  "title": "Non-overlapping Intervals",
+  "pattern": "Intervals",
+  "difficulty": "Medium",
+  "lists": {
+   "nc150": 132,
+   "nc75": 65
+  }
+ },
+ {
+  "slug": "meeting-rooms",
+  "title": "Meeting Rooms",
+  "pattern": "Intervals",
+  "difficulty": "Easy",
+  "lists": {
+   "nc150": 133,
+   "nc75": 66
+  }
+ },
+ {
+  "slug": "meeting-rooms-ii",
+  "title": "Meeting Rooms II",
+  "pattern": "Intervals",
+  "difficulty": "Medium",
+  "lists": {
+   "nc150": 134,
+   "nc75": 67
+  }
+ },
+ {
+  "slug": "minimum-interval-to-include-each-query",
+  "title": "Minimum Interval to Include Each Query",
+  "pattern": "Intervals",
+  "difficulty": "Hard",
+  "lists": {
+   "nc150": 135
+  }
+ },
+ {
+  "slug": "rotate-image",
+  "title": "Rotate Image",
+  "pattern": "Math & Geometry",
+  "difficulty": "Medium",
+  "lists": {
+   "nc150": 136,
+   "nc75": 68
+  }
+ },
+ {
+  "slug": "spiral-matrix",
+  "title": "Spiral Matrix",
+  "pattern": "Math & Geometry",
+  "difficulty": "Medium",
+  "lists": {
+   "nc150": 137,
+   "nc75": 69
+  }
+ },
+ {
+  "slug": "set-matrix-zeroes",
+  "title": "Set Matrix Zeroes",
+  "pattern": "Math & Geometry",
+  "difficulty": "Medium",
+  "lists": {
+   "nc150": 138,
+   "nc75": 70
+  }
+ },
+ {
+  "slug": "happy-number",
+  "title": "Happy Number",
+  "pattern": "Math & Geometry",
+  "difficulty": "Easy",
+  "lists": {
+   "nc150": 139
+  }
+ },
+ {
+  "slug": "plus-one",
+  "title": "Plus One",
+  "pattern": "Math & Geometry",
+  "difficulty": "Easy",
+  "lists": {
+   "nc150": 140
+  }
+ },
+ {
+  "slug": "powx-n",
+  "title": "Pow(x, n)",
+  "pattern": "Math & Geometry",
+  "difficulty": "Medium",
+  "lists": {
+   "nc150": 141
+  }
+ },
+ {
+  "slug": "multiply-strings",
+  "title": "Multiply Strings",
+  "pattern": "Math & Geometry",
+  "difficulty": "Medium",
+  "lists": {
+   "nc150": 142
+  }
+ },
+ {
+  "slug": "detect-squares",
+  "title": "Detect Squares",
+  "pattern": "Math & Geometry",
+  "difficulty": "Medium",
+  "lists": {
+   "nc150": 143
+  }
+ },
+ {
+  "slug": "single-number",
+  "title": "Single Number",
+  "pattern": "Bit Manipulation",
+  "difficulty": "Easy",
+  "lists": {
+   "nc150": 144
+  }
+ },
+ {
+  "slug": "number-of-1-bits",
+  "title": "Number of 1 Bits",
+  "pattern": "Bit Manipulation",
+  "difficulty": "Easy",
+  "lists": {
+   "nc150": 145,
+   "nc75": 71
+  }
+ },
+ {
+  "slug": "counting-bits",
+  "title": "Counting Bits",
+  "pattern": "Bit Manipulation",
+  "difficulty": "Easy",
+  "lists": {
+   "nc150": 146,
+   "nc75": 72
+  }
+ },
+ {
+  "slug": "reverse-bits",
+  "title": "Reverse Bits",
+  "pattern": "Bit Manipulation",
+  "difficulty": "Easy",
+  "lists": {
+   "nc150": 147,
+   "nc75": 73
+  }
+ },
+ {
+  "slug": "missing-number",
+  "title": "Missing Number",
+  "pattern": "Bit Manipulation",
+  "difficulty": "Easy",
+  "lists": {
+   "nc150": 148,
+   "nc75": 74
+  }
+ },
+ {
+  "slug": "sum-of-two-integers",
+  "title": "Sum of Two Integers",
+  "pattern": "Bit Manipulation",
+  "difficulty": "Medium",
+  "lists": {
+   "nc150": 149,
+   "nc75": 75
+  }
+ },
+ {
+  "slug": "reverse-integer",
+  "title": "Reverse Integer",
+  "pattern": "Bit Manipulation",
+  "difficulty": "Medium",
+  "lists": {
+   "nc150": 150
+  }
+ }
+]

@@ -1,0 +1,8 @@
+# Crucible. backend/ and ui/ have their own .gitignore files as well.
+# Secrets and local environments never go into git.
+.env
+.env.*
+!.env.example
+# Working screenshots from design sessions
+Claude outputs/
+*.egg-info/
