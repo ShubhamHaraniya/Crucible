@@ -473,7 +473,7 @@ export default function Landing() {
       <footer className="ln-foot">
         <Logo size={26} />
         <span>Problem titles link to LeetCode. Notes and hints are written for Crucible.</span>
-        <div><a href="#how">How it works</a><a href="#ai">AI tutor &amp; coach</a><a href="#faq">FAQ</a><Link to="/signin">Sign in</Link></div>
+        <div><a href="#how">How it works</a><a href="#ai">AI tutor &amp; coach</a><a href="#faq">FAQ</a><Link to="/privacy">Privacy</Link><Link to="/signin">Sign in</Link></div>
       </footer>
     </div>
   )

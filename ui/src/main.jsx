@@ -26,6 +26,7 @@ const Coach = lazy(PAGES.coach)
 const Settings = lazy(PAGES.settings)
 const Profile = lazy(PAGES.profile)
 const NotFound = lazy(PAGES.notfound)
+const Privacy = lazy(() => PAGES.notfound().then((m) => ({ default: m.Privacy })))
 
 /*  Route map (mirrors the FastAPI resources it will call later)
     /                  landing
@@ -69,6 +70,7 @@ createRoot(document.getElementById('root')).render(
           <Route path="/verify" element={<EmailLink kind="verify" />} />
           <Route path="/onboarding" element={<Onboarding />} />
           <Route path="/u/:username" element={<Profile />} />
+          <Route path="/privacy" element={<Privacy />} />
           <Route element={<Shell />}>
             <Route path="/today" element={<Today />} />
             <Route path="/dashboard" element={<Navigate to="/today" replace />} />
