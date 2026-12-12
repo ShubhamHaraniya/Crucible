@@ -175,6 +175,22 @@ async def test_a_proposed_rule_that_does_not_load_is_rejected_not_crashed():
     assert of(ev, 'hint')
 
 
+async def test_code_that_does_not_compile_is_reported_without_a_hunt():
+    """A syntax error has no failing test to shrink or trace. The run must save it and offer help without ever asking
+    the browser to shrink a missing input (that sent Command(resume=None), which LangGraph 1.3.2 crashes on)."""
+    u = await make_user('nocompile')
+    code = 'from collection import Counter\n\nclass Solution:\n    def lengthOfLongestSubstring(self, s):\n        return x = 1\n'
+    graph = await agent.get_graph()
+    run_id = str(uuid.uuid4())
+    cfg = {'configurable': {'thread_id': run_id}}
+    ev = await drive(graph, {'run_id': run_id, 'user_id': str(u.id), 'question_id': await qid(), 'slug': SLUG,
+                             'code': code}, cfg, agent.Ctx())
+    assert [e for e in of(ev, 'result') if e.get('attempt_id')][0]['verdict'] == 'runtime_error'
+    assert not [e for e in of(ev, 'step') if e['id'] == 'hunt_shrink']  # no search, no shrink
+    assert not of(ev, 'ce')
+    assert of(ev, 'hint')  # "Get a hint" still answers, without a counterexample
+
+
 async def test_llm_budget_caps_calls_then_falls_back_to_seed():
     u = await make_user('budget')
     bad = json.dumps({'text': 'Use 12345 and line 99.'})

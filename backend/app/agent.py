@@ -418,7 +418,11 @@ async def classify_error(state: RunState):
 
 
 def route_error(state: RunState):
-    return 'record_fail' if state['error_kind'] == 'time_limit' else 'hunt_shrink'
+    # Code that does not even load (a syntax error, a bad import) has no failing test to shrink or trace: the error
+    # message is the whole story, so it is saved and reported as it is.
+    if state['error_kind'] == 'time_limit' or not (state['tests'] or {}).get('first_fail'):
+        return 'record_fail'
+    return 'hunt_shrink'
 
 
 async def hunt_shrink(state: RunState):

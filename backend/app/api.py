@@ -621,7 +621,10 @@ async def resume_run(request: Request, run_id: uuid.UUID, body: ResumeIn, me: Us
             raise HTTPException(409, 'This run has finished')
         _owners[str(run_id)] = str(me.id)
     ctx = await _context(db, me, body, x_llm_key)
-    return _sse(graph, Command(resume=body.value), config, ctx, str(run_id), x_llm_key)
+    # LangGraph 1.3.2 fails on Command(resume=None) ("resume_is_map" is never set); an empty browser reply means
+    # "nothing came back", which every node already reads as no result.
+    value = body.value if body.value is not None else {}
+    return _sse(graph, Command(resume=value), config, ctx, str(run_id), x_llm_key)
 
 
 # ---------------------------------------------------------------- hint history, blind spots

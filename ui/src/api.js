@@ -123,7 +123,7 @@ function fallbackFor(req) {
   switch (req.kind) {
     case 'tests': return { verdict: 'time_limit', passed: 0, total: req.tests.length, results: [], first_fail: null }
     case 'hunt': return { failure: null, tries: 0, arms: {} }
-    case 'shrink': return req.failing
+    case 'shrink': return req.failing || { error: 'Time limit while shrinking' }
     case 'trace': return { input: req.input, steps: [], truncated: true, error: 'Time limit while tracing' }
     case 'visualize': return { input: req.input, steps: [], truncated: true, error: 'Time limit: the code ran for more than 10 seconds (an endless loop?)' }
     case 'validate': return { results: {}, ce_trace: null }

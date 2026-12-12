@@ -340,8 +340,12 @@ def _outcome(ns, schema, inp):
 
 
 def probe(code, schema, inputs):
-    """Outcomes of one program on fixed inputs: ['ok', value] or ['error', 'ExceptionType']."""
-    ns = load(code)
+    """Outcomes of one program on fixed inputs: ['ok', value] or ['error', 'ExceptionType'].
+    Code that does not load matches no planted bug: every outcome is that error."""
+    try:
+        ns = load(code)
+    except Exception as exc:
+        return [['error', _error_text(exc).split(':')[0]] for _ in inputs]
     out = []
     for inp in inputs:
         kind, val = _outcome(ns, schema, inp)
@@ -418,7 +422,11 @@ def _diverges(user_ns, ref_ns, schema, inp, valid):
 def hunt(user_code, ref_code, schema, gen_code, budget=1000, seed=0, want=4):
     """Bandit fuzzing: generator arms are tried with UCB1 and rewarded for divergences.
     Input size grows with the round. Returns the smallest failing input found (or None) plus stats."""
-    user_ns, ref_ns = load(user_code), load(ref_code)
+    try:
+        user_ns = load(user_code)
+    except Exception as exc:  # code that does not load has nothing to hunt; the tests already report the error
+        return {'failure': None, 'tries': 0, 'arms': {}, 'error': _error_text(exc)}
+    ref_ns = load(ref_code)
     arms, valid = load_generators(gen_code)
     rng = random.Random(seed)
     names = sorted(arms)
